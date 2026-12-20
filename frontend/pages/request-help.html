@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Help | Blanket Run</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="../index.html" class="logo">BLANKET RUN</a>
+        <a href="../index.html" class="back-link">← Back to Home</a>
+    </header>
+
+    <main class="form-page">
+
+        <!-- INTRODUCTION -->
+        <section class="form-intro">
+            <span class="eyebrow">WARMTH SHOULD REACH EVERYONE</span>
+
+            <h1>Need a little warmth?<br>We're here to help.</h1>
+
+            <p>
+                Whether you represent a shelter or need winter essentials
+                for your family, tell us what you need. Our team will
+                review your request and coordinate the next steps.
+            </p>
+        </section>
+
+        <div class="form-layout">
+
+            <!-- INFORMATION PANEL -->
+            <aside class="form-sidebar">
+                <span class="eyebrow">HOW IT WORKS</span>
+                <h2>Help begins with a request.</h2>
+
+                <div class="info-item">
+                    <span class="info-number">01</span>
+                    <div>
+                        <h3>Submit your request</h3>
+                        <p>
+                            Share your details, location and the winter
+                            essentials you need.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-number">02</span>
+                    <div>
+                        <h3>Verification and review</h3>
+                        <p>
+                            Our organization reviews the information
+                            and checks availability.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-number">03</span>
+                    <div>
+                        <h3>Allocation and delivery</h3>
+                        <p>
+                            Approved requests are coordinated with
+                            available collection points and volunteers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sidebar-note">
+                    <strong>Every request matters.</strong>
+                    <p>
+                        Submitting a request does not guarantee immediate
+                        allocation. Our team will contact you after review.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- REQUEST FORM -->
+            <section class="form-card">
+
+                <div class="form-card-heading">
+                    <span class="eyebrow">REQUEST WINTER ESSENTIALS</span>
+                    <h2>Tell us what you need.</h2>
+                    <p>Fields marked * are required.</p>
+                </div>
+
+                <form id="helpRequestForm">
+
+                    <!-- REQUESTER TYPE -->
+                    <div class="form-group">
+                        <label for="requesterType">
+                            Who is submitting this request? *
+                        </label>
+
+                        <select id="requesterType" required>
+                            <option value="">Select requester type</option>
+                            <option value="shelter">Shelter / Organization</option>
+                            <option value="individual">Individual / Family</option>
+                        </select>
+                    </div>
+
+                    <!-- NAME -->
+                    <div class="form-group">
+                        <label for="requesterName">
+                            Full name / Contact person *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="requesterName"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+                    <!-- SHELTER NAME -->
+                    <div class="form-group conditional-field" id="shelterNameGroup" hidden>
+                        <label for="shelterName">
+                            Shelter / Organization name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="shelterName"
+                            placeholder="Enter shelter name"
+                            disabled
+                        >
+                    </div>
+
+                    <!-- CONTACT DETAILS -->
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="requestPhone">Phone number *</label>
+
+                            <input
+                                type="tel"
+                                id="requestPhone"
+                                placeholder="10-digit mobile number"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestEmail">Email address</label>
+
+                            <input
+                                type="email"
+                                id="requestEmail"
+                                placeholder="you@example.com"
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- LOCATION -->
+                    <div class="form-group">
+                        <label for="requestLocation">
+                            Location / Full address *
+                        </label>
+
+                        <textarea
+                            id="requestLocation"
+                            rows="3"
+                            placeholder="Enter your area, city and address"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- NUMBER OF PEOPLE -->
+                    <div class="form-group">
+                        <label for="peopleCount">
+                            Number of people needing assistance *
+                        </label>
+
+                        <input
+                            type="number"
+                            id="peopleCount"
+                            min="1"
+                            placeholder="Enter number of people"
+                            required
+                        >
+                    </div>
+
+                    <!-- ESSENTIAL TYPE -->
+                    <div class="form-group">
+                        <label for="essentialType">What do you need? *</label>
+
+                        <select id="essentialType" required>
+                            <option value="">Select an essential</option>
+                            <option value="blankets">Blankets</option>
+                            <option value="jackets">Jackets</option>
+                            <option value="winter-clothing">Winter clothing</option>
+                            <option value="multiple">Multiple essentials</option>
+                        </select>
+                    </div>
+
+                    <!-- CONDITIONAL MULTIPLE ESSENTIALS -->
+                    <div
+                        class="form-group conditional-field"
+                        id="multipleEssentialsGroup"
+                        hidden
+                    >
+                        <label for="multipleEssentials">
+                            Specify the essentials you need *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="multipleEssentials"
+                            name="multipleEssentials"
+                            placeholder="E.g., 10 blankets, 5 jackets, 3 sweaters"
+                            maxlength="300"
+                        >
+                    </div>
+
+                    <!-- ESSENTIAL QUANTITY -->
+                    <div class="form-group">
+                        <label for="essentialQuantity">
+                            Estimated quantity needed *
+                        </label>
+
+                        <input
+                            type="number"
+                            id="essentialQuantity"
+                            min="1"
+                            placeholder="Enter quantity"
+                            required
+                        >
+                    </div>
+
+                    <!-- ADDITIONAL DETAILS -->
+                    <div class="form-group">
+                        <label for="requestReason">
+                            Additional details (Optional)
+                        </label>
+
+                        <textarea
+                            id="requestReason"
+                            rows="4"
+                            placeholder="Tell us about your situation or any specific requirements..."
+                        ></textarea>
+                    </div>
+
+                    <!-- CONSENT -->
+                    <label class="consent-label">
+                        <input type="checkbox" id="requestConsent" required>
+
+                        <span>
+                            I confirm that the information provided is
+                            accurate and agree to be contacted regarding
+                            this request.
+                        </span>
+                    </label>
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="primary-button form-submit">
+                        Submit Help Request →
+                    </button>
+
+                    <p id="helpRequestStatus" class="form-message"></p>
+
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <div>
+            <a href="../index.html" class="logo footer-logo">
+                BLANKET RUN
+            </a>
+
+            <p>
+                Making winters warmer, one delivery at a time.
+            </p>
+        </div>
+
+        <div class="footer-bottom">
+            <span>WINTER RELIEF INITIATIVE · 2026</span>
+            <a href="../index.html">Back to home ↑</a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+    <script src="../js/app.js"></script>
+
+</body>
+</html>

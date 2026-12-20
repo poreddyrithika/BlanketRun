@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donate | Blanket Run</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="../index.html" class="logo">
+                BLANKET RUN
+            </a>
+
+            <a href="../index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+        </div>
+    </header>
+
+    <section class="donate-hero">
+        <div class="container">
+
+            <p class="section-label">MAKE A DIFFERENCE · 01</p>
+
+            <h1>
+                Share warmth.
+                <span>Change a winter.</span>
+            </h1>
+
+            <p>
+                Your unused blankets and warm clothing can bring
+                comfort to someone who needs them this winter.
+                Every contribution matters.
+            </p>
+
+        </div>
+    </section>
+
+    <main class="donate-section">
+
+        <div class="container donate-layout">
+
+            <aside class="donate-info">
+
+                <p class="section-label">HOW IT WORKS</p>
+
+                <h2>From your hands to someone in need.</h2>
+
+                <div class="donate-step">
+                    <span>01</span>
+                    <div>
+                        <h3>Tell us what you have</h3>
+                        <p>Share the type and quantity of items you wish to donate.</p>
+                    </div>
+                </div>
+
+                <div class="donate-step">
+                    <span>02</span>
+                    <div>
+                        <h3>We coordinate collection</h3>
+                        <p>Our organization will contact you to arrange the next steps.</p>
+                    </div>
+                </div>
+
+                <div class="donate-step">
+                    <span>03</span>
+                    <div>
+                        <h3>We verify and distribute</h3>
+                        <p>Received items are checked and added to available inventory.</p>
+                    </div>
+                </div>
+
+                <div class="donate-notice">
+                    <strong>A small but important note</strong>
+                    <p>
+                        Submitting this form records your donation
+                        intention. Items become available inventory
+                        only after they are physically received and verified.
+                    </p>
+                </div>
+
+            </aside>
+
+            <section class="donate-form-card">
+
+                <div class="form-heading">
+                    <p class="section-label">DONATION DETAILS</p>
+                    <h2>Let's collect some warmth.</h2>
+                    <p>Fill in the details below to get started.</p>
+                    <p class="required-note">Fields marked with * are required.</p>
+                </div>
+
+                <form id="donationForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="donorName">Your full name *</label>
+                        <input
+                            type="text"
+                            id="donorName"
+                            name="donorName"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="phone">Phone number *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="10-digit phone number"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                inputmode="numeric"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter email"
+                                autocomplete="email"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemType">What would you like to donate? *</label>
+
+                        <select id="itemType" name="itemType" required>
+                            <option value="">Select an item</option>
+                            <option value="Blankets">Blankets</option>
+                            <option value="Jackets">Jackets</option>
+                            <option value="Winter Clothing">Winter clothing</option>
+                            <option value="Other Approved Winter Essentials">Other approved winter essentials</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group conditional-field" id="otherItemGroup" hidden>
+                        <label for="otherItemDescription">
+                            Please specify the items you wish to donate *
+                        </label>
+                        <input
+                            type="text"
+                            id="otherItemDescription"
+                            name="otherItemDescription"
+                            placeholder="E.g. woollen socks, gloves, caps..."
+                            maxlength="200"
+                        >
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="quantity">Quantity *</label>
+                            <input
+                                type="number"
+                                id="quantity"
+                                name="quantity"
+                                min="1"
+                                step="1"
+                                placeholder="Enter quantity"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="condition">Item condition *</label>
+
+                            <select id="condition" name="condition" required>
+                                <option value="">Select condition</option>
+                                <option value="New">New</option>
+                                <option value="Gently Used">Gently used</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Your area / location *</label>
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Enter your area or locality"
+                            autocomplete="street-address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="collection">Collection preference *</label>
+
+                        <select id="collection" name="collection" required>
+                            <option value="">Choose a preference</option>
+                            <option value="Drop-off">I can drop off the items</option>
+                            <option value="Pickup">I need a pickup</option>
+                            <option value="Discuss">Please contact me to discuss</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Additional information (optional)</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            placeholder="Any details you'd like us to know..."
+                        ></textarea>
+                    </div>
+
+                    <label class="consent">
+                        <input type="checkbox" id="consent" required>
+                        <span>
+                            I confirm that the information provided is accurate
+                            and that the items are suitable for donation. *
+                        </span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary submit-btn">
+                        Submit Donation Intention →
+                    </button>
+
+                    <p
+                        id="formMessage"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite"
+                        tabindex="-1"
+                    ></p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="../index.html" class="logo footer-logo">
+                    BLANKET RUN
+                </a>
+
+                <p>Making winters warmer, one delivery at a time.</p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>WINTER RELIEF INITIATIVE · 2026</span>
+                <a href="../index.html">Back to Home ↑</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+
+</body>
+</html>

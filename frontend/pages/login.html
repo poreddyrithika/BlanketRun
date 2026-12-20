@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organization Login | Blanket Run</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="../index.html" class="logo">BLANKET RUN</a>
+
+        <a href="../index.html" class="back-link">
+            ← Back to Home
+        </a>
+    </header>
+
+    <!-- LOGIN SECTION -->
+    <main class="login-page">
+
+        <section class="login-layout">
+
+            <!-- LEFT INFORMATION PANEL -->
+            <div class="login-info">
+
+                <span class="eyebrow">ORGANIZATION PORTAL</span>
+
+                <h1>
+                    Every donation.<br>
+                    Every delivery.<br>
+                    <span>One coordinated effort.</span>
+                </h1>
+
+                <p>
+                    Manage collection points, monitor available
+                    essentials, review shelter requests and
+                    coordinate volunteer deliveries.
+                </p>
+
+                <div class="login-info-note">
+                    <span>◇</span>
+                    <p>
+                        Together, let's make sure every essential
+                        reaches someone who needs it.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- LOGIN CARD -->
+            <section class="login-card">
+
+                <div class="login-card-heading">
+
+                    <span class="eyebrow">WELCOME BACK</span>
+
+                    <h2>Organization Login</h2>
+
+                    <p>
+                        Sign in with your authorized organization account.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="login-submit"
+                    id="organizationLoginButton"
+                >
+                    Sign In →
+                </button>
+
+                <p
+                    id="loginStatus"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <div class="login-security-note">
+                    <span>🔒</span>
+                    Authorized organization personnel only.
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-content">
+
+            <div>
+                <a href="../index.html" class="logo footer-logo">
+                    BLANKET RUN
+                </a>
+
+                <p>
+                    Making winters warmer, one delivery at a time.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>WINTER RELIEF INITIATIVE · 2026</span>
+                <a href="../index.html">Back to home ↑</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- COGNITO AUTHENTICATION -->
+    <script>
+
+        const COGNITO_DOMAIN =
+            "https://eu-north-1qitd9o8ko.auth.eu-north-1.amazoncognito.com";
+
+        const CLIENT_ID =
+            "1ni8g4loo1808m34hgiv736ld";
+
+        const REDIRECT_URI =
+            "http://127.0.0.1:5500/frontend/pages/login.html";
+
+        const loginButton =
+            document.getElementById("organizationLoginButton");
+
+        const loginStatus =
+            document.getElementById("loginStatus");
+
+
+        // Generate a random string
+        function randomString(length = 64) {
+
+            const chars =
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+
+            const bytes =
+                crypto.getRandomValues(new Uint8Array(length));
+
+            return Array.from(
+                bytes,
+                byte => chars[byte % chars.length]
+            ).join("");
+        }
+
+
+        // Generate PKCE challenge
+        async function createChallenge(verifier) {
+
+            const data =
+                new TextEncoder().encode(verifier);
+
+            const hash =
+                await crypto.subtle.digest("SHA-256", data);
+
+            return btoa(
+                String.fromCharCode(...new Uint8Array(hash))
+            )
+                .replace(/\+/g, "-")
+                .replace(/\//g, "_")
+                .replace(/=+$/, "");
+        }
+
+
+        // Start Cognito login
+        loginButton.addEventListener("click", async function () {
+
+            try {
+
+                loginButton.disabled = true;
+                loginButton.textContent = "Redirecting...";
+
+                const verifier = randomString();
+                const state = randomString(32);
+
+                const challenge =
+                    await createChallenge(verifier);
+
+                sessionStorage.setItem(
+                    "pkce_verifier",
+                    verifier
+                );
+
+                sessionStorage.setItem(
+                    "oauth_state",
+                    state
+                );
+
+                const params = new URLSearchParams({
+
+                    client_id: CLIENT_ID,
+                    response_type: "code",
+                    scope: "openid email",
+                    redirect_uri: REDIRECT_URI,
+                    state: state,
+                    code_challenge: challenge,
+                    code_challenge_method: "S256"
+
+                });
+
+                window.location.href =
+                    `${COGNITO_DOMAIN}/oauth2/authorize?${params}`;
+
+            } catch (error) {
+
+                loginStatus.textContent =
+                    "Unable to start login. Please try again.";
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Sign In →";
+
+                console.error(error);
+
+            }
+
+        });
+
+
+        // Handle Cognito callback
+        async function handleCallback() {
+
+            const params =
+                new URLSearchParams(window.location.search);
+
+            const code = params.get("code");
+            const error = params.get("error");
+
+            if (error) {
+
+                loginStatus.textContent =
+                    params.get("error_description") ||
+                    "Authentication failed.";
+
+                return;
+            }
+
+            if (!code) return;
+
+            try {
+
+                const returnedState =
+                    params.get("state");
+
+                const savedState =
+                    sessionStorage.getItem("oauth_state");
+
+                const verifier =
+                    sessionStorage.getItem("pkce_verifier");
+
+                if (
+                    !returnedState ||
+                    returnedState !== savedState ||
+                    !verifier
+                ) {
+                    throw new Error(
+                        "Invalid login session. Please sign in again."
+                    );
+                }
+
+                loginStatus.textContent =
+                    "Verifying your login...";
+
+                const response = await fetch(
+                    `${COGNITO_DOMAIN}/oauth2/token`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+
+                        body: new URLSearchParams({
+
+                            grant_type: "authorization_code",
+                            client_id: CLIENT_ID,
+                            code: code,
+                            redirect_uri: REDIRECT_URI,
+                            code_verifier: verifier
+
+                        })
+                    }
+                );
+
+                const tokens = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        tokens.error_description ||
+                        "Authentication failed."
+                    );
+                }
+
+                if (!tokens.id_token || !tokens.access_token) {
+                    throw new Error("Cognito did not return the expected tokens.");
+                }
+
+                sessionStorage.setItem(
+                    "cognito_id_token",
+                    tokens.id_token
+                );
+
+                sessionStorage.setItem(
+                    "cognito_access_token",
+                    tokens.access_token
+                );
+
+                window.location.replace(
+    "http://127.0.0.1:5500/frontend/pages/dashboard.html"
+);
+
+                sessionStorage.removeItem("pkce_verifier");
+                sessionStorage.removeItem("oauth_state");
+
+                history.replaceState(
+                    {},
+                    document.title,
+                    REDIRECT_URI
+                );
+
+                loginStatus.textContent =
+                    "Login successful! Dashboard connection is next.";
+
+                console.log(
+                    "Cognito authentication successful."
+                );
+
+            } catch (error) {
+
+                loginStatus.textContent = error.message;
+
+                console.error(
+                    "Cognito login error:",
+                    error
+                );
+
+            }
+        }
+
+        handleCallback();
+
+    </script>
+
+</body>
+</html>

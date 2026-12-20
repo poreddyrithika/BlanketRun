@@ -1,0 +1,1986 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --primary: #14243A;
+    --secondary: #B9DDF2;
+    --surface: #F5F8FA;
+    --accent: #E66B45;
+
+    --text: #14243A;
+    --muted: #607080;
+    --white: #FFFFFF;
+
+    --border: rgba(20, 36, 58, 0.13);
+
+    --radius: 18px;
+    --container: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(90%, var(--container));
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+========================================= */
+
+.header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.nav-container {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-links > a:not(.nav-login) {
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links > a:not(.nav-login):hover {
+    color: var(--accent);
+}
+
+/* Organization login button */
+
+.nav-links .nav-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+
+    background: var(--accent);
+    color: var(--white);
+
+    border: 1px solid var(--accent);
+    border-radius: 40px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+}
+
+.nav-links .nav-login:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    width: min(94%, 1440px);
+    min-height: 620px;
+    margin: 24px auto;
+    padding: 90px 65px;
+
+    display: flex;
+    align-items: center;
+
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("../assets/winter-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: scaleX(-1);
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        rgba(20, 36, 58, 0.78),
+        rgba(20, 36, 58, 0.12)
+    );
+
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 690px;
+    color: var(--white);
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 600;
+    line-height: 1.13;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--secondary);
+}
+
+.hero-description {
+    max-width: 520px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 25px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+/* Donate button */
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+/* Become a volunteer button */
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--primary);
+    border: 1px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+    transform: translateY(-3px);
+}
+
+.hero-note {
+    margin-top: 55px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 65px;
+    right: 65px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 10px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+
+/* =========================================
+   4. INTRODUCTION SECTION
+========================================= */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 18px;
+}
+
+.intro h2,
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 47px);
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.intro h2 span {
+    display: block;
+    color: var(--accent);
+}
+
+.intro-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   5. ACTION CARDS
+========================================= */
+
+.actions {
+    background: var(--white);
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 50px;
+}
+
+.section-heading > p:last-child {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.action-card {
+    padding: 30px 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(20, 36, 58, 0.09);
+    border-color: var(--secondary);
+}
+
+.card-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--secondary);
+    color: var(--primary);
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.card-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.action-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.action-card > p:not(.card-number) {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    min-height: 95px;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.card-link:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   6. HOW IT WORKS
+========================================= */
+
+.how-it-works {
+    background: var(--surface);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.step {
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.step span {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   7. CONTACT SECTION
+========================================= */
+
+.contact-section {
+    background: #EAF2F7;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.contact-card {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(20, 36, 58, 0.08);
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    border-radius: 13px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.contact-card a,
+.contact-detail {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   8. FOOTER
+========================================= */
+
+.footer {
+    background: var(--primary);
+    color: var(--white);
+    padding: 65px 0 25px;
+}
+
+.footer-logo {
+    color: var(--white);
+}
+
+.footer-content > div:first-child p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.footer-bottom {
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom a:hover {
+    color: var(--secondary);
+}
+
+
+/* =========================================
+   9. DONATE PAGE
+========================================= */
+
+.back-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.donate-hero {
+    background: var(--primary);
+    color: var(--white);
+    padding: 75px 0 85px;
+}
+
+.donate-hero .section-label {
+    color: var(--secondary);
+}
+
+.donate-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.donate-hero h1 span {
+    display: block;
+    color: var(--secondary);
+}
+
+.donate-hero .container > p:last-child {
+    max-width: 570px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+}
+
+.donate-section {
+    padding: 85px 0;
+}
+
+.donate-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.donate-info h2,
+.form-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 30px;
+}
+
+.donate-step {
+    display: flex;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.donate-step > span {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.donate-step h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.donate-step p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.donate-notice {
+    background: rgba(185, 221, 242, 0.25);
+    border-left: 3px solid var(--accent);
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 0 12px 12px 0;
+}
+
+.donate-notice strong {
+    font-size: 14px;
+}
+
+.donate-notice p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   10. DONATION FORM
+========================================= */
+
+.donate-form-card {
+    min-width: 0;
+    background: var(--white);
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 15px 45px rgba(20, 36, 58, 0.05);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading h2 {
+    margin-bottom: 8px;
+}
+
+.form-heading > p:last-child {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.required-note {
+    font-size: 12px !important;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   11. SHARED FORM FIELDS
+========================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+
+    border: 1px solid #D9E1E7;
+    border-radius: 10px;
+
+    background: #FAFCFD;
+    color: var(--text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 49px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(230, 107, 69, 0.1);
+    background: var(--white);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #98A5AF;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* Conditional fields */
+
+.conditional-field[hidden] {
+    display: none !important;
+}
+
+#otherItemDescription {
+    width: 100%;
+}
+
+#requesterType {
+    cursor: pointer;
+}
+
+#peopleCount,
+#essentialQuantity {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   12. DONATION CONSENT AND BUTTON
+========================================= */
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 10px 0 25px;
+    cursor: pointer;
+}
+
+.consent input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 4px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+.submit-btn {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   13. FORM VALIDATION AND FEEDBACK
+========================================= */
+
+.donate-form-card .input-error {
+    border: 1px solid #c0392b !important;
+    background-color: #fff8f7 !important;
+}
+
+.donate-form-card .input-error:focus {
+    border-color: #c0392b !important;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1) !important;
+}
+
+.form-message {
+    display: none;
+    padding: 13px 16px;
+    margin: 18px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success,
+.form-message.error {
+    display: block;
+}
+
+.form-message.success {
+    color: #24633D;
+    background: #EDF8F0;
+    border: 1px solid #B9DFC3;
+}
+
+.form-message.error {
+    color: #A12B22;
+    background: #FFF0EE;
+    border: 1px solid #EFC5C0;
+}
+
+.form-message:focus {
+    outline: none;
+}
+
+
+/* =========================================
+   14. VOLUNTEER AND REQUEST PAGE HEADER
+========================================= */
+
+.site-header {
+    width: 100%;
+    min-height: 76px;
+    padding: 16px max(5%, calc((100% - 1200px) / 2));
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+}
+
+.site-header .logo {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+
+/* =========================================
+   15. VOLUNTEER AND REQUEST PAGE LAYOUT
+========================================= */
+
+.form-page {
+    width: min(92%, 1200px);
+    margin: 0 auto;
+    padding: 65px 0 90px;
+}
+
+.form-intro {
+    max-width: 760px;
+    margin-bottom: 48px;
+}
+
+.form-intro .eyebrow,
+.form-card-heading .eyebrow,
+.form-sidebar .eyebrow {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.form-intro h1 {
+    max-width: 720px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 0 0 18px;
+}
+
+.form-intro p {
+    max-width: 650px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin: 0;
+}
+
+.form-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr);
+    gap: 36px;
+    align-items: start;
+}
+
+
+/* =========================================
+   16. INFORMATION SIDEBAR
+========================================= */
+
+.form-sidebar {
+    padding: 34px 28px;
+    background: #EAF2F7;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.form-sidebar h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    line-height: 1.3;
+    color: var(--primary);
+    margin: 0 0 30px;
+}
+
+.info-item {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 28px;
+}
+
+.info-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.info-item h3 {
+    font-size: 16px;
+    margin: 2px 0 8px;
+    color: var(--primary);
+}
+
+.info-item p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin: 0;
+}
+
+.sidebar-note {
+    margin-top: 34px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+}
+
+.sidebar-note strong {
+    display: block;
+    color: var(--primary);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.sidebar-note p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =========================================
+   17. FORM CARD
+========================================= */
+
+.form-card {
+    min-width: 0;
+    padding: 38px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 40px rgba(20, 36, 58, 0.06);
+}
+
+.form-card-heading {
+    margin-bottom: 30px;
+}
+
+.form-card-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--primary);
+    margin: 0 0 10px;
+}
+
+.form-card-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.form-card form {
+    width: 100%;
+}
+
+.form-card .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-card .form-group {
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.form-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-card .form-group input,
+.form-card .form-group select,
+.form-card .form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+
+    border: 1px solid #D9E1E7;
+    border-radius: 9px;
+    background: #FAFCFD;
+    color: var(--primary);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-card .form-group input,
+.form-card .form-group select {
+    min-height: 49px;
+}
+
+.form-card .form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-card .form-group input:focus,
+.form-card .form-group select:focus,
+.form-card .form-group textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(185, 221, 242, 0.35);
+    background: var(--white);
+}
+
+.form-card .form-group input::placeholder,
+.form-card .form-group textarea::placeholder {
+    color: #98A5AF;
+}
+
+.form-card .form-group select {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   18. VOLUNTEER AND REQUEST CONSENT
+========================================= */
+
+.consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 8px 0 24px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.consent-label input {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   19. VOLUNTEER AND REQUEST SUBMIT BUTTON
+========================================= */
+
+.form-submit {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+}
+
+.form-submit:hover {
+    background: #24476B;
+    border-color: #24476B;
+    transform: translateY(-2px);
+}
+
+.form-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   20. VOLUNTEER AND REQUEST FEEDBACK
+========================================= */
+
+.form-card .form-message {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.form-card .form-message.success,
+.form-card .form-message.error {
+    display: block;
+}
+
+.form-card .form-message.success {
+    color: #245D43;
+    background: #E8F5ED;
+    border: 1px solid #C9E8D4;
+}
+
+.form-card .form-message.error {
+    color: #A12B22;
+    background: #FFF0EE;
+    border: 1px solid #EFC5C0;
+}
+
+
+/* =========================================
+   21. FORM PAGE FOOTER
+========================================= */
+
+.site-footer {
+    padding: 30px 5%;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+.site-footer .logo {
+    display: inline-flex;
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.site-footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   22. HOMEPAGE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .nav-container {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 25px 5%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        width: 94%;
+        min-height: 600px;
+        padding: 65px 25px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-bottom {
+        left: 25px;
+        right: 25px;
+        font-size: 8px;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   23. DONATE PAGE RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .donate-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .donate-hero {
+        padding: 55px 0;
+    }
+
+    .donate-section {
+        padding: 55px 0;
+    }
+
+    .donate-form-card {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .donate-info h2,
+    .form-heading h2 {
+        font-size: 29px;
+    }
+
+}
+
+
+/* =========================================
+   24. VOLUNTEER AND REQUEST RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .form-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .form-sidebar {
+        padding: 28px;
+    }
+
+    .form-intro {
+        margin-bottom: 32px;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .form-page {
+        width: 92%;
+        padding: 40px 0 60px;
+    }
+
+    .site-header {
+        min-height: 65px;
+        padding: 14px 4%;
+    }
+
+    .site-header .logo {
+        font-size: 17px;
+    }
+
+    .form-intro h1 {
+        font-size: 36px;
+    }
+
+    .form-card {
+        padding: 23px 18px;
+    }
+
+    .form-card-heading h2 {
+        font-size: 25px;
+    }
+
+    .form-card .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-sidebar {
+        padding: 24px 20px;
+    }
+
+    .info-item {
+        gap: 12px;
+    }
+
+    .sidebar-note {
+        margin-top: 25px;
+    }
+
+}
+
+
+/* =========================================
+   17. FINAL DESIGN UPDATES
+========================================= */
+
+/* Volunteer button: white with dark text */
+.btn-volunteer {
+    background: var(--white);
+    color: var(--primary);
+    border: 1px solid var(--white);
+}
+
+.btn-volunteer:hover {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* Organization login: orange, no hover colour change */
+.nav-links .nav-login {
+    background: var(--accent);
+    color: var(--white);
+    border: 1px solid var(--accent);
+}
+
+.nav-links .nav-login:hover {
+    background: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+}
+
+/* Contact section */
+.contact-section {
+    background: #EAF2F7;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.contact-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1.2;
+    color: var(--primary);
+    margin-bottom: 18px;
+}
+
+.contact-intro h2 span {
+    color: var(--accent);
+}
+
+.contact-intro > p:last-child {
+    max-width: 450px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--secondary);
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.contact-item h3 {
+    font-size: 14px;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.contact-item a,
+.contact-item p {
+    font-size: 14px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--accent);
+}
+
+/* Light blue submit buttons on volunteer and request pages */
+.form-card .form-submit {
+    background: var(--secondary);
+    color: var(--primary);
+    border: 1px solid #A8CFE8;
+}
+
+.form-card .form-submit:hover {
+    background: #A8CFE8;
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.form-card .form-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Match volunteer and request page footer to homepage */
+.site-footer {
+    background: var(--primary);
+    color: var(--white);
+    padding: 65px 0 25px;
+    text-align: left;
+    border-top: none;
+}
+
+.site-footer .logo {
+    color: var(--white);
+}
+
+.site-footer p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.site-footer .footer-content {
+    width: min(90%, var(--container));
+    margin: 0 auto;
+}
+
+.site-footer .footer-bottom {
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.site-footer .footer-bottom a {
+    color: var(--white);
+}
+
+/* Responsive contact layout */
+@media (max-width: 700px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .contact-details {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-footer .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+
+/* =========================================
+   18. ORGANIZATION LOGIN PAGE
+========================================= */
+
+.login-page {
+    min-height: 75vh;
+    width: min(92%, 1100px);
+    margin: 0 auto;
+    padding: 75px 0;
+    display: flex;
+    align-items: center;
+}
+
+.login-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 65px;
+    align-items: center;
+}
+
+/* Left information panel */
+
+.login-info .eyebrow {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.login-info h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4.5vw, 53px);
+    line-height: 1.2;
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.login-info h1 span {
+    color: var(--accent);
+}
+
+.login-info > p {
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.login-info-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 450px;
+    margin-top: 40px;
+    padding: 20px;
+    background: #EAF2F7;
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+}
+
+.login-info-note span {
+    font-size: 28px;
+    color: var(--accent);
+}
+
+.login-info-note p {
+    color: var(--primary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Login card */
+
+.login-card {
+    background: var(--white);
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 15px 45px rgba(20, 36, 58, 0.07);
+}
+
+.login-card-heading {
+    margin-bottom: 32px;
+}
+
+.login-card-heading .eyebrow {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.login-card-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.login-card-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Login fields */
+
+.login-card .form-group {
+    margin-bottom: 23px;
+}
+
+.login-card .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.login-card .form-group input {
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 15px;
+    border: 1px solid #D9E1E7;
+    border-radius: 9px;
+    background: #FAFCFD;
+    color: var(--primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-card .form-group input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(185, 221, 242, 0.35);
+    background: var(--white);
+}
+
+/* Login button */
+
+.login-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background: var(--secondary);
+    color: var(--primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-submit:hover {
+    background: #A8CFE8;
+    transform: translateY(-2px);
+}
+
+.login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Security note */
+
+.login-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+
+    .login-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .login-page {
+        padding: 50px 0;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .login-card {
+        padding: 27px 20px;
+    }
+
+    .login-card-heading h2 {
+        font-size: 26px;
+    }
+
+    .login-info h1 {
+        font-size: 36px;
+    }
+
+}
+
+.records-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.record-card {
+    padding: 15px;
+    background: #F8FAFB;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.record-card h4 {
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.record-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.record-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #EAF2F7;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.verify-controls {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.verify-controls label {
+    display: block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.verify-controls input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 9px;
+    font-family: inherit;
+}
+
+.verify-button {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.verify-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.verify-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.verify-controls input {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.verify-button,
+.approve-button {
+    padding: 11px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.verify-button:hover,
+.approve-button:hover {
+    opacity: 0.88;
+}
+
+.verify-button:disabled,
+.approve-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
