@@ -6,7 +6,6 @@ Blanket Run is a community-driven winter relief coordination platform that conne
 
 The platform helps organizations track donation submissions, verify physically received items, manage available inventory, and review requests for assistance.
 
----
 
 ## 🌨️ The Problem
 
@@ -32,7 +31,6 @@ Blanket Run provides a coordinated workflow for winter relief:
 
 **Important:** A submitted donation is not automatically counted as available inventory. Organizations must verify the quantity physically received before it is added to stock.
 
----
 
 ## ✨ Key Features
 
@@ -58,7 +56,6 @@ Blanket Run provides a coordinated workflow for winter relief:
 - Donation verification and inventory updates.
 - Shelter request approval.
 
----
 
 ## ☁️ AWS Architecture
 
@@ -115,7 +112,6 @@ Protected API Gateway Routes
 
 The frontend currently runs locally during development using Live Server. It is not presented as an AWS-hosted frontend.
 
----
 
 ## 🛠️ Technology Stack
 
@@ -135,7 +131,6 @@ The frontend currently runs locally during development using Live Server. It is 
 - AWS IAM
 - Amazon CloudWatch
 
----
 
 ## 🚀 Running the Frontend Locally
 
@@ -172,7 +167,6 @@ The application will open in your browser.
 
 The frontend is configured to communicate with the deployed AWS API Gateway endpoints.
 
----
 
 ## 🔐 Security Notes
 
@@ -181,7 +175,6 @@ The frontend is configured to communicate with the deployed AWS API Gateway endp
 - Public donation, volunteer, and help request submissions are handled through the configured API.
 - The application is a hackathon MVP and should undergo additional security, privacy, and operational testing before production deployment.
 
----
 
 ## 📌 Project Status
 
@@ -203,7 +196,6 @@ The extended application has been implemented and locally tested, with 20 automa
 
 The existing AWS deployment supports the earlier donation, inventory, shelter request, and volunteer API workflows. Deployment of the newly implemented authentication, inventory coordination, and extended delivery workflows to AWS remains pending.
 
----
 
 ## 👩‍💻 Built For
 
