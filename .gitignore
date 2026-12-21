@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 venv/
 node_modules/
+backend/data/.jwt_secret
+backend/data/local_store.json*

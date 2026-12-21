@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +6,10 @@
     <title>Volunteer | Blanket Run</title>
 
     <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -14,7 +17,6 @@
     <!-- HEADER -->
     <header class="site-header">
         <a href="../index.html" class="logo">BLANKET RUN</a>
-
         <a href="../index.html" class="back-link">← Back to Home</a>
     </header>
 
@@ -27,9 +29,27 @@
             <h1>Give your time.<br>Make someone's winter warmer.</h1>
 
             <p>
-                Every helping hand makes a difference. Join our volunteer
-                community and help bring warmth to people who need it.
+                Every helping hand makes a difference. Register below to join
+                our volunteer community. Once our organization verifies your
+                registration, you can sign in to view approved pickup requests
+                and coordinate deliveries.
             </p>
+        </section>
+
+        <!-- ALREADY A VERIFIED VOLUNTEER CTA -->
+        <section class="volunteer-login-banner">
+            <div>
+                <span class="eyebrow">ALREADY VERIFIED?</span>
+                <h2>Access your private Volunteer Dashboard</h2>
+                <p>
+                    Available pickup requests, claimed deliveries, and route
+                    updates are available exclusively to verified volunteers
+                    after signing in.
+                </p>
+            </div>
+            <a href="volunteer-login.html" class="btn btn-primary">
+                Volunteer Login →
+            </a>
         </section>
 
         <div class="form-layout">
@@ -63,22 +83,34 @@
                     </div>
                 </div>
 
+                <div class="info-item">
+                    <span class="info-number">03</span>
+                    <div>
+                        <h3>Verification before access</h3>
+                        <p>
+                            New registrations start with <strong>pending verification</strong>.
+                            Once verified by the organization, you can sign in
+                            to claim pickups and track deliveries.
+                        </p>
+                    </div>
+                </div>
+
                 <div class="sidebar-note">
                     <strong>Small acts. Real warmth.</strong>
                     <p>
-                        Our organization will coordinate with you
-                        after reviewing your registration.
+                        For privacy and safety, shelter pickup requests and
+                        delivery tracking are not shown on this public page.
                     </p>
                 </div>
             </aside>
 
-            <!-- VOLUNTEER FORM -->
+            <!-- VOLUNTEER REGISTRATION FORM (all original fields preserved) -->
             <section class="form-card">
 
                 <div class="form-card-heading">
                     <span class="eyebrow">VOLUNTEER REGISTRATION</span>
                     <h2>Let's get you involved.</h2>
-                    <p>Share a few details to join our volunteer community.</p>
+                    <p>Share a few details to submit your registration for verification.</p>
                 </div>
 
                 <form id="volunteerForm">
@@ -118,7 +150,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="volunteerType">How would you like to volunteer? *</label>
+                        <label for="volunteerType">
+                            How would you like to volunteer? *
+                        </label>
+
                         <select id="volunteerType" required>
                             <option value="">Select an activity</option>
                             <option value="onsite">On-site volunteering</option>
@@ -128,7 +163,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="volunteerLocation">Preferred area / location *</label>
+                        <label for="volunteerLocation">
+                            Preferred area / location *
+                        </label>
+
                         <input
                             type="text"
                             id="volunteerLocation"
@@ -138,7 +176,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="volunteerAvailability">When are you available? *</label>
+                        <label for="volunteerAvailability">
+                            When are you available? *
+                        </label>
+
                         <select id="volunteerAvailability" required>
                             <option value="">Select your availability</option>
                             <option value="weekdays">Weekdays</option>
@@ -149,7 +190,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="volunteerMessage">Anything else you'd like us to know? (Optional)</label>
+                        <label for="volunteerMessage">
+                            Anything else you'd like us to know? (Optional)
+                        </label>
+
                         <textarea
                             id="volunteerMessage"
                             rows="4"
@@ -159,6 +203,7 @@
 
                     <label class="consent-label">
                         <input type="checkbox" id="volunteerConsent" required>
+
                         <span>
                             I agree to be contacted by the organization
                             regarding volunteering activities.
@@ -178,31 +223,30 @@
     </main>
 
     <!-- FOOTER -->
-    
-<footer class="site-footer">
+    <footer class="site-footer">
 
-    <div class="footer-content">
+        <div class="footer-content">
 
-        <div>
-            <a href="../index.html" class="logo footer-logo">
-                BLANKET RUN
-            </a>
+            <div>
+                <a href="../index.html" class="logo footer-logo">
+                    BLANKET RUN
+                </a>
 
-            <p>
-                Making winters warmer, one delivery at a time.
-            </p>
+                <p>
+                    Making winters warmer, one delivery at a time.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <span>WINTER RELIEF INITIATIVE · 2026</span>
+                <a href="../index.html">Back to home ↑</a>
+            </div>
+
         </div>
 
-        <div class="footer-bottom">
-            <span>WINTER RELIEF INITIATIVE · 2026</span>
-            <a href="../index.html">Back to home ↑</a>
-        </div>
+    </footer>
 
-    </div>
-
-</footer>
-
-
+    <script src="../js/config.js"></script>
     <script src="../js/app.js"></script>
 
 </body>

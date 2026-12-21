@@ -1,498 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Organization Dashboard | Blanket Run</title>
 
     <link rel="stylesheet" href="../css/style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* DASHBOARD LAYOUT */
-
-        .dashboard-page {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            background: #F5F8FA;
-        }
-
-        .dashboard-sidebar {
-            background: var(--primary);
-            color: white;
-            min-height: 100vh;
-            padding: 30px 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dashboard-brand {
-            color: white;
-            font-size: 21px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-decoration: none;
-            padding: 5px 12px 35px;
-        }
-
-        .sidebar-label {
-            color: #AAB9C7;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            padding: 0 12px;
-            margin-bottom: 14px;
-        }
-
-        .sidebar-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .sidebar-nav a {
-            color: #DCE5EC;
-            text-decoration: none;
-            padding: 13px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            transition: 0.2s;
-        }
-
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
-            background: rgba(255,255,255,0.13);
-            color: white;
-        }
-
-        .sidebar-nav a span {
-            display: inline-block;
-            width: 28px;
-        }
-
-        .sidebar-bottom {
-            margin-top: auto;
-            padding: 20px 12px 5px;
-            border-top: 1px solid rgba(255,255,255,0.15);
-        }
-
-        .sidebar-bottom p {
-            color: #C4D0D9;
-            font-size: 12px;
-            line-height: 1.7;
-            margin-bottom: 15px;
-        }
-
-        .logout-button {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 7px;
-            background: transparent;
-            color: white;
-            font-family: inherit;
-            cursor: pointer;
-        }
-
-        .logout-button:hover {
-            background: rgba(255,255,255,0.12);
-        }
-
-        /* MAIN CONTENT */
-
-        .dashboard-main {
-            min-width: 0;
-            padding: 35px 42px;
-        }
-
-        .dashboard-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .dashboard-topbar .eyebrow {
-            color: var(--accent);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2px;
-        }
-
-        .dashboard-topbar h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            color: var(--primary);
-            margin-top: 8px;
-        }
-
-        .dashboard-topbar p {
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 7px;
-        }
-
-        .admin-profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: white;
-            padding: 10px 16px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
-
-        .admin-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: #E4F0F7;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .admin-profile strong {
-            display: block;
-            color: var(--primary);
-            font-size: 12px;
-        }
-
-        .admin-profile small {
-            color: var(--muted);
-            font-size: 10px;
-        }
-
-        /* SUMMARY CARDS */
-
-        .dashboard-section-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
-
-        .dashboard-section-heading h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--primary);
-            font-size: 21px;
-        }
-
-        .dashboard-section-heading p {
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
         .summary-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 17px;
-            margin-bottom: 38px;
+            gap: 15px;
+            margin-bottom: 36px;
         }
 
-        .summary-card {
-            background: white;
-            padding: 21px;
-            border: 1px solid var(--border);
-            border-radius: 11px;
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(20, 45, 65, 0.07);
         }
 
         .summary-card .card-icon {
-            width: 39px;
-            height: 39px;
-            border-radius: 9px;
-            background: #EAF2F7;
-            display: grid;
-            place-items: center;
-            font-size: 18px;
-            margin-bottom: 17px;
-        }
-
-        .summary-card h3 {
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .summary-card .summary-value {
-            color: var(--primary);
-            font-size: 27px;
-            font-weight: 700;
-            margin-top: 7px;
+            display: none;
         }
 
         .summary-card small {
             display: block;
-            color: var(--muted);
-            font-size: 10px;
-            margin-top: 5px;
-        }
-
-        /* DASHBOARD PANELS */
-
-        .dashboard-panels {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .dashboard-panel {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 23px;
-            min-width: 0;
-        }
-
-        .panel-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-
-        .panel-heading h3 {
-            color: var(--primary);
-            font-size: 15px;
-        }
-
-        .panel-heading a {
-            color: var(--accent);
-            font-size: 11px;
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 27px 15px;
-            background: #F8FAFB;
-            border-radius: 9px;
-        }
-
-        .empty-state .empty-icon {
-            font-size: 27px;
-            margin-bottom: 12px;
-        }
-
-        .empty-state h4 {
-            color: var(--primary);
-            font-size: 13px;
-            margin-bottom: 7px;
-        }
-
-        .empty-state p {
+            margin-top: 4px;
             color: var(--muted);
             font-size: 11px;
-            line-height: 1.7;
         }
-
-        .dashboard-wide-panel {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 23px;
-            margin-bottom: 25px;
-        }
-
-        .data-notice {
-            background: #EAF2F7;
-            border-left: 3px solid var(--accent);
-            padding: 15px 17px;
-            border-radius: 6px;
-            color: var(--primary);
-            font-size: 12px;
-            line-height: 1.7;
-            margin-bottom: 25px;
-        }
-
-        /* LIVE RECORDS */
 
         .records-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+            align-items: start;
         }
 
         .record-card {
-            padding: 15px;
+            padding: 19px;
             background: #F8FAFB;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 10px;
             overflow-wrap: anywhere;
+            transition: border-color 0.2s ease;
+            min-width: 0;
+        }
+
+        .record-card:hover {
+            border-color: var(--accent);
         }
 
         .record-card h4 {
             color: var(--primary);
-            font-size: 13px;
-            margin-bottom: 8px;
+            font-size: 14px;
+            margin-bottom: 10px;
         }
 
         .record-card p {
             color: var(--muted);
-            font-size: 11px;
-            line-height: 1.8;
+            font-size: 12px;
+            line-height: 1.75;
         }
 
-        .record-status {
-            display: inline-block;
-            margin-top: 8px;
-            padding: 5px 9px;
-            border-radius: 5px;
-            background: #EAF2F7;
-            color: var(--primary);
-            font-size: 10px;
-            font-weight: 700;
+        .status-pending {
+            background: #FCE8E8;
+            color: #C62828;
         }
 
-        /* VERIFICATION AND APPROVAL BUTTONS */
+        .status-accepted,
+        .status-verified,
+        .status-approved,
+        .status-available,
+        .status-delivered {
+            background: #E2F4E9;
+            color: #168344;
+        }
 
-        .verify-controls {
+        .status-rejected,
+        .status-not-accepted {
+            background: #F8D7DA;
+            color: #922B35;
+        }
+
+        .status-claimed {
+            background: #FFF0D5;
+            color: #996000;
+        }
+
+        .status-in-transit {
+            background: #E8EAFB;
+            color: #4149A0;
+        }
+
+        .action-buttons {
             display: flex;
-            flex-direction: column;
-            gap: 9px;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-top: 14px;
         }
 
-        .verify-controls label {
-            color: var(--primary);
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .verify-controls input {
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font: inherit;
-            width: 100%;
-        }
-
         .verify-button,
-        .approve-button {
-            padding: 11px 14px;
+        .approve-button,
+        .accept-button,
+        .reject-button {
+            padding: 9px 13px;
             border: none;
-            border-radius: 6px;
-            background: var(--primary);
+            border-radius: 7px;
             color: white;
             font-family: inherit;
             font-size: 11px;
             font-weight: 700;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .verify-button,
+        .approve-button {
+            background: var(--primary);
+        }
+
+        .accept-button {
+            background: #198754;
+        }
+
+        .reject-button {
+            background: #C03945;
         }
 
         .verify-button:hover,
         .approve-button:hover {
-            opacity: 0.88;
+            background: var(--accent);
+        }
+
+        .accept-button:hover {
+            background: #126B40;
+        }
+
+        .reject-button:hover {
+            background: #962C36;
         }
 
         .verify-button:disabled,
-        .approve-button:disabled {
+        .approve-button:disabled,
+        .accept-button:disabled,
+        .reject-button:disabled {
             opacity: 0.55;
             cursor: not-allowed;
         }
 
-        .dashboard-footer {
-            color: var(--muted);
-            font-size: 11px;
+        .empty-state {
             text-align: center;
-            padding: 20px 0 5px;
+            padding: 32px 20px;
+            background: #F8FAFB;
+            border: 1px dashed var(--border);
+            border-radius: 11px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h4 {
+            color: var(--primary);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .subsection-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 22px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         @media (max-width: 1100px) {
             .summary-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .dashboard-panels {
-                grid-template-columns: 1fr;
-            }
-
-            .dashboard-main {
-                padding: 30px 25px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 750px) {
-            .dashboard-page {
+            .records-container {
                 grid-template-columns: 1fr;
             }
-
-            .dashboard-sidebar {
-                min-height: auto;
-                padding: 17px;
-            }
-
-            .dashboard-brand {
-                padding: 5px 5px 17px;
-            }
-
-            .sidebar-label,
-            .sidebar-bottom {
-                display: none;
-            }
-
             .sidebar-nav {
                 flex-direction: row;
                 overflow-x: auto;
-                padding-bottom: 5px;
             }
-
             .sidebar-nav a {
                 white-space: nowrap;
-                font-size: 11px;
-                padding: 10px;
-            }
-
-            .sidebar-nav a span {
-                display: none;
-            }
-
-            .dashboard-topbar {
-                align-items: flex-start;
-            }
-
-            .admin-profile {
-                display: none;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .dashboard-main {
-                padding: 25px 16px;
-            }
-
-            .summary-grid {
-                gap: 10px;
-            }
-
-            .summary-card {
-                padding: 15px;
-            }
-
-            .summary-card .summary-value {
-                font-size: 22px;
-            }
-
-            .dashboard-topbar h1 {
-                font-size: 27px;
             }
         }
     </style>
-
 </head>
 
 <body>
@@ -509,838 +227,1193 @@
             <p class="sidebar-label">ORGANIZATION PORTAL</p>
 
             <nav class="sidebar-nav">
-
-                <a href="#overview" class="active">
-                    <span>▦</span> Overview
-                </a>
-
-                <a href="#collection-points">
-                    <span>⌂</span> Collection Points
-                </a>
-
-                <a href="#shelter-requests">
-                    <span>▤</span> Shelter Requests
-                </a>
-
-                <a href="#volunteer-claims">
-                    <span>♧</span> Volunteer Claims
-                </a>
-
-                <a href="#deliveries">
-                    <span>➜</span> Deliveries
-                </a>
-
+                <a href="#overview" class="active"><span>▦</span> Overview</a>
+                <a href="#alerts-panel"><span>🔔</span> Alerts</a>
+                <a href="#inventory-panel"><span>📦</span> Inventory</a>
+                <a href="#collection-points"><span>♡</span> Donations</a>
+                <a href="#shelter-requests"><span>▤</span> Shelter Requests</a>
+                <a href="#volunteer-management"><span>✳</span> Volunteers</a>
+                <a href="#volunteer-claims"><span>♧</span> Volunteer Claims</a>
+                <a href="#deliveries"><span>➜</span> Deliveries</a>
             </nav>
 
             <div class="sidebar-bottom">
-
-                <p>
-                    Coordinating winter essentials
-                    and making every delivery count.
-                </p>
-
-                <button class="logout-button" id="logoutButton">
-                    ↪ Sign Out
-                </button>
-
+                <p>Coordinating winter essentials and making every delivery count.</p>
+                <button class="logout-button" id="logoutButton">↪ Sign Out</button>
             </div>
 
         </aside>
 
-
         <!-- MAIN DASHBOARD -->
         <main class="dashboard-main">
 
-            <!-- TOP BAR -->
             <header class="dashboard-topbar">
-
                 <div>
-                    <span class="eyebrow">
-                        WINTER RELIEF OPERATIONS
-                    </span>
-
+                    <span class="eyebrow">WINTER RELIEF OPERATIONS</span>
                     <h1>Organization Dashboard</h1>
-
-                    <p>
-                        Welcome to your central coordination workspace.
-                    </p>
+                    <p>Manage inventory, verify volunteers, approve shelter requests, and oversee deliveries.</p>
                 </div>
 
                 <div class="admin-profile">
-
                     <div class="admin-avatar">O</div>
-
                     <div>
-                        <strong>Organization Admin</strong>
-                        <small>Authorized account</small>
+                        <strong id="adminDisplayName">Organization Admin</strong>
+                        <small id="envBadge">Authorized account</small>
                     </div>
-
                 </div>
-
             </header>
 
-
-            <!-- DATA CONNECTION NOTICE -->
             <div class="data-notice" id="dataNotice">
-                <strong>Connecting to AWS...</strong>
-                Retrieving your organization dashboard data.
+                <strong>Connecting...</strong> Retrieving your organization dashboard data.
             </div>
-
 
             <!-- OVERVIEW -->
             <section id="overview">
-
                 <div class="dashboard-section-heading">
                     <div>
                         <h2>Overview</h2>
-                        <p>Your winter relief activity at a glance.</p>
+                        <p>Live inventory, requests, volunteer verifications, and delivery progress.</p>
                     </div>
                 </div>
 
                 <div class="summary-grid">
-
                     <article class="summary-card">
                         <div class="card-icon">❄</div>
-                        <h3>Pending Donations</h3>
-                        <div class="summary-value" id="pendingDonations">—</div>
-                        <small>Awaiting verification</small>
+                        <div class="summary-card-content">
+                            <h3>Pending Donations</h3>
+                            <div class="summary-value" id="pendingDonations">—</div>
+                            <small>Awaiting review</small>
+                        </div>
                     </article>
 
                     <article class="summary-card">
                         <div class="card-icon">📦</div>
-                        <h3>Available Stock</h3>
-                        <div class="summary-value" id="availableStock">—</div>
-                        <small>Verified available inventory</small>
+                        <div class="summary-card-content">
+                            <h3>Available Stock</h3>
+                            <div class="summary-value" id="availableStock">—</div>
+                            <small>Verified & unreserved</small>
+                        </div>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="card-icon">🔒</div>
+                        <div class="summary-card-content">
+                            <h3>Reserved Stock</h3>
+                            <div class="summary-value" id="reservedStock">—</div>
+                            <small>Held by active pickups</small>
+                        </div>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="card-icon">✓</div>
+                        <div class="summary-card-content">
+                            <h3>Delivered Items</h3>
+                            <div class="summary-value" id="deliveredStock">—</div>
+                            <small>Completed distributions</small>
+                        </div>
                     </article>
 
                     <article class="summary-card">
                         <div class="card-icon">🏠</div>
-                        <h3>Pending Requests</h3>
-                        <div class="summary-value" id="pendingRequests">—</div>
-                        <small>Awaiting review</small>
+                        <div class="summary-card-content">
+                            <h3>Pending Requests</h3>
+                            <div class="summary-value" id="pendingRequests">—</div>
+                            <small>Awaiting approval</small>
+                        </div>
                     </article>
 
                     <article class="summary-card">
                         <div class="card-icon">🚚</div>
-                        <h3>Active Deliveries</h3>
-                        <div class="summary-value" id="activeDeliveries">—</div>
-                        <small>Currently in progress</small>
+                        <div class="summary-card-content">
+                            <h3>Active Deliveries</h3>
+                            <div class="summary-value" id="activeDeliveries">—</div>
+                            <small>Claimed or in transit</small>
+                        </div>
                     </article>
 
-                </div>
+                    <article class="summary-card">
+                        <div class="card-icon">✳</div>
+                        <div class="summary-card-content">
+                            <h3>Pending Volunteers</h3>
+                            <div class="summary-value" id="pendingVolunteers">—</div>
+                            <small>Awaiting verification</small>
+                        </div>
+                    </article>
 
+                    <article class="summary-card">
+                        <div class="card-icon">🔔</div>
+                        <div class="summary-card-content">
+                            <h3>Unread Alerts</h3>
+                            <div class="summary-value" id="unreadAlerts">—</div>
+                            <small>Requirement / stock alerts</small>
+                        </div>
+                    </article>
+                </div>
             </section>
 
+            <!-- ALERTS & CHANGED-REQUEST NOTIFICATIONS -->
+            <section class="dashboard-panel" id="alerts-panel">
+                <div class="panel-heading">
+                    <h3>Alerts & Requirement Change Notifications</h3>
+                    <button type="button" class="btn-outline-sm" id="refreshDashboardBtn">Refresh All ↻</button>
+                </div>
+                <div id="orgAlertsContainer" class="alerts-list">
+                    <p>No alerts right now.</p>
+                </div>
+            </section>
 
-            <!-- COLLECTION POINTS AND REQUESTS -->
-            <div class="dashboard-panels">
+            <!-- COLLECTION POINT INVENTORY -->
+            <section class="dashboard-panel" id="inventory-panel">
+                <div class="panel-heading">
+                    <h3>Collection Point Inventory</h3>
+                </div>
 
-                <section class="dashboard-panel" id="collection-points">
+                <form id="addCollectionPointForm" class="inline-cp-form">
+                    <input type="text" id="newCpName" placeholder="New collection point name *" required>
+                    <input type="text" id="newCpLocation" placeholder="Location / address *" required>
+                    <input type="text" id="newCpDescription" placeholder="Description (optional)">
+                    <button type="submit" class="approve-button">+ Add Point</button>
+                </form>
 
-                    <div class="panel-heading">
-                        <h3>Collection Points & Stock</h3>
-                    </div>
+                <div id="inventoryByCollectionPoint">
+                    <p>Loading collection point inventory...</p>
+                </div>
+            </section>
 
-                    <div id="donationRecords" class="records-container">
-                        <p>Loading donation records...</p>
-                    </div>
+            <!-- DONATIONS (preserved section id="collection-points" & #donationRecords) -->
+            <section class="dashboard-panel" id="collection-points">
+                <div class="panel-heading">
+                    <h3>Donation Management</h3>
+                </div>
+                <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">
+                    Only <strong>verified</strong> donations are counted as available collection point inventory.
+                    Pending, accepted (unverified), and rejected donations never add to stock.
+                </p>
+                <div id="donationRecords" class="records-container">
+                    <p>Loading donation records...</p>
+                </div>
+            </section>
 
-                </section>
+            <!-- SHELTER REQUESTS -->
+            <section class="dashboard-panel" id="shelter-requests">
+                <div class="panel-heading">
+                    <h3>Shelter Requests</h3>
+                </div>
+                <div id="requestRecords" class="records-container">
+                    <p>Loading shelter requests...</p>
+                </div>
+            </section>
 
-
-                <section class="dashboard-panel" id="shelter-requests">
-
-                    <div class="panel-heading">
-                        <h3>Shelter Requests</h3>
-                    </div>
-
-                    <div id="requestRecords" class="records-container">
-                        <p>Loading shelter requests...</p>
-                    </div>
-
-                </section>
-
-            </div>
-
+            <!-- VOLUNTEER MANAGEMENT -->
+            <section class="dashboard-panel" id="volunteer-management">
+                <div class="panel-heading">
+                    <h3>Volunteer Verification & Management</h3>
+                </div>
+                <div id="issuedCodeBanner" class="verification-code-box" hidden></div>
+                <div id="volunteerManagementRecords">
+                    <p>Loading volunteers...</p>
+                </div>
+            </section>
 
             <!-- VOLUNTEER CLAIMS -->
             <section class="dashboard-wide-panel" id="volunteer-claims">
-
                 <div class="panel-heading">
                     <h3>Volunteer Pickup Claims</h3>
                 </div>
-
-                <div class="empty-state">
-
-                    <div class="empty-icon">🙋</div>
-
-                    <h4>No pickup claims connected yet</h4>
-
-                    <p>
-                        Volunteer pickup assignments and claim status
-                        will appear here. The backend will prevent
-                        multiple volunteers from claiming the same bundle.
-                    </p>
-
+                <div id="volunteerClaimsRecords" class="records-container">
+                    <p>Loading volunteer pickup claims...</p>
                 </div>
-
             </section>
-
 
             <!-- DELIVERIES -->
             <section class="dashboard-wide-panel" id="deliveries">
-
                 <div class="panel-heading">
                     <h3>Delivery Tracking</h3>
+                    <div class="filter-group" id="deliveryFilters">
+                        <button type="button" class="btn-outline-sm active" data-filter="all">All</button>
+                        <button type="button" class="btn-outline-sm" data-filter="active">Active</button>
+                        <button type="button" class="btn-outline-sm" data-filter="delivered">Completed</button>
+                        <button type="button" class="btn-outline-sm" data-filter="cancelled">Cancelled</button>
+                    </div>
                 </div>
-
-                <div class="empty-state">
-
-                    <div class="empty-icon">🚚</div>
-
-                    <h4>No delivery data connected yet</h4>
-
-                    <p>
-                        Track assigned pickups, in-transit deliveries,
-                        changing shelter needs and final delivery confirmation.
-                    </p>
-
+                <div id="deliveryRecords" class="records-container">
+                    <p>Loading delivery records...</p>
                 </div>
-
             </section>
 
-
-            <footer class="dashboard-footer">
-                BLANKET RUN · WINTER RELIEF INITIATIVE · 2026
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <div class="footer-content">
+                    <div>
+                        <a href="../index.html" class="logo footer-logo">BLANKET RUN</a>
+                        <p>Making winters warmer, one delivery at a time.</p>
+                    </div>
+                    <div class="footer-bottom">
+                        <span>WINTER RELIEF INITIATIVE · 2026</span>
+                        <a href="../index.html">Back to home ↑</a>
+                    </div>
+                </div>
             </footer>
 
         </main>
-
     </div>
 
-
-    <!-- AUTHENTICATION, AWS DATA AND SIGN OUT -->
+    <script src="../js/config.js"></script>
     <script>
+        // =========================================
+        // CONFIGURATION
+        // =========================================
+        const cfg = window.BLANKET_RUN_CONFIG;
+        const COGNITO_DOMAIN = cfg.cognitoDomain;
+        const CLIENT_ID = cfg.cognitoClientId;
+        const LOGIN_URL = "login.html";
+        const SIGNOUT_URL = cfg.getDefaultSignoutUri();
+        const API_BASE_URL = cfg.apiBaseUrl;
 
-        const COGNITO_DOMAIN =
-            "https://eu-north-1qitd9o8ko.auth.eu-north-1.amazoncognito.com";
+        const API_URL = `${API_BASE_URL}/organization/dashboard`;
+        const ACCEPT_API_URL = `${API_BASE_URL}/organization/accept-donation`;
+        const REJECT_DONATION_API_URL = `${API_BASE_URL}/organization/reject-donation`;
+        const VERIFY_API_URL = `${API_BASE_URL}/organization/verify-donation`;
+        const APPROVE_API_URL = `${API_BASE_URL}/organization/approve-request`;
+        const REJECT_REQUEST_API_URL = `${API_BASE_URL}/organization/reject-request`;
+        const UPDATE_REQUEST_API_URL = `${API_BASE_URL}/organization/update-request`;
+        const CANCEL_REQUEST_API_URL = `${API_BASE_URL}/organization/cancel-request`;
+        const REASSIGN_PICKUP_API_URL = `${API_BASE_URL}/organization/reassign-pickup`;
+        const VERIFY_VOLUNTEER_API_URL = `${API_BASE_URL}/organization/verify-volunteer`;
+        const REJECT_VOLUNTEER_API_URL = `${API_BASE_URL}/organization/reject-volunteer`;
+        const CREATE_CP_API_URL = `${API_BASE_URL}/organization/collection-points`;
+        const ACK_NOTIF_API_URL = `${API_BASE_URL}/organization/acknowledge-notification`;
 
-        const CLIENT_ID =
-            "1ni8g4loo1808m34hgiv736ld";
+        let currentCollectionPoints = [];
+        let currentVerifiedVolunteers = [];
+        let currentDeliveries = [];
+        let activeDeliveryFilter = "all";
 
-        const LOGIN_URL =
-            "http://127.0.0.1:5500/frontend/pages/login.html";
+        // =========================================
+        // AUTHENTICATION (strict org role + mode check)
+        // =========================================
+        const orgSession = cfg.getOrgSession();
+        let accessToken = orgSession.valid ? orgSession.accessToken : null;
+        let idToken = orgSession.valid ? orgSession.idToken : null;
 
-        const SIGNOUT_URL =
-            "http://127.0.0.1:5500/frontend/index.html";
+        if (!orgSession.valid) {
+            cfg.clearOrgSession();
+            const reason = orgSession.reason || "missing";
+            window.location.replace(`${LOGIN_URL}?reason=${encodeURIComponent(reason)}`);
+        }
 
-        const API_URL =
-            "https://zfio207ll7.execute-api.eu-north-1.amazonaws.com/prod/organization/dashboard";
+        const payload = orgSession.payload;
+        if (payload && payload.name) {
+            document.getElementById("adminDisplayName").textContent = payload.name;
+        }
+        document.getElementById("envBadge").textContent =
+            cfg.mode === "local"
+                ? `Local Flask API (${cfg.isLiveServer ? "via Live Server 5500" : "port 5000"})`
+                : "AWS Cognito Session";
 
-        const VERIFY_API_URL =
-            "https://zfio207ll7.execute-api.eu-north-1.amazonaws.com/prod/organization/verify-donation";
+        // Sign Out
+        document.getElementById("logoutButton").addEventListener("click", function () {
+            const authMode = (orgSession && orgSession.authMode) || cfg.mode;
+            cfg.clearOrgSession();
 
-        const APPROVE_API_URL =
-            "https://zfio207ll7.execute-api.eu-north-1.amazonaws.com/prod/organization/approve-request";
-
-
-        // Check token validity
-
-        function isTokenValid(token) {
-
-            try {
-
-                if (!token) return false;
-
-                const payload = JSON.parse(
-                    atob(
-                        token.split(".")[1]
-                            .replace(/-/g, "+")
-                            .replace(/_/g, "/")
-                    )
-                );
-
-                return payload.exp > Math.floor(Date.now() / 1000);
-
-            } catch (error) {
-
-                return false;
-
+            if (authMode === "local") {
+                window.location.href = "../index.html";
+                return;
             }
-        }
-
-
-        // Retrieve Cognito tokens
-
-        const idToken =
-            sessionStorage.getItem("cognito_id_token");
-
-        const accessToken =
-            sessionStorage.getItem("cognito_access_token");
-
-
-        // Check login
-
-        if (
-            !isTokenValid(idToken) ||
-            !isTokenValid(accessToken)
-        ) {
-
-            sessionStorage.removeItem("cognito_id_token");
-            sessionStorage.removeItem("cognito_access_token");
-
-            window.location.replace(LOGIN_URL);
-
-        }
-
-
-        // Sign out
-
-        document.getElementById("logoutButton")
-            .addEventListener("click", function () {
-
-                sessionStorage.removeItem("cognito_id_token");
-                sessionStorage.removeItem("cognito_access_token");
-
-                const params = new URLSearchParams({
-
-                    client_id: CLIENT_ID,
-                    logout_uri: SIGNOUT_URL
-
-                });
-
-                window.location.href =
-                    `${COGNITO_DOMAIN}/logout?${params}`;
-
+            const params = new URLSearchParams({
+                client_id: CLIENT_ID,
+                logout_uri: SIGNOUT_URL
             });
-
-
-        // Sidebar active section
-
-        const navLinks =
-            document.querySelectorAll(".sidebar-nav a");
-
-        navLinks.forEach(link => {
-
-            link.addEventListener("click", function () {
-
-                navLinks.forEach(item =>
-                    item.classList.remove("active")
-                );
-
-                this.classList.add("active");
-
-            });
-
+            window.location.href = `${COGNITO_DOMAIN}/logout?${params}`;
         });
 
+        // Sidebar active state
+        const navLinks = document.querySelectorAll(".sidebar-nav a");
+        navLinks.forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.forEach(item => item.classList.remove("active"));
+                this.classList.add("active");
+            });
+        });
 
-        // Render general records and shelter request approval
+        // Delivery filter buttons
+        document.querySelectorAll("#deliveryFilters button").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("#deliveryFilters button").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeDeliveryFilter = btn.dataset.filter;
+                renderDeliveryRecords(currentDeliveries);
+            });
+        });
 
-        function renderRecords(containerId, records, emptyMessage) {
+        // =========================================
+        // HELPERS
+        // =========================================
+        function showNoticeMessage(text, includeSignInLink = false) {
+            const notice = document.getElementById("dataNotice");
+            notice.replaceChildren();
+            notice.appendChild(document.createTextNode(text));
+            if (includeSignInLink) {
+                notice.appendChild(document.createTextNode(" "));
+                const link = document.createElement("a");
+                link.href = `${LOGIN_URL}?reason=unauthorized`;
+                link.textContent = "Sign in again →";
+                link.className = "inline-accent-link";
+                notice.appendChild(link);
+            }
+        }
 
-            const container =
-                document.getElementById(containerId);
+        async function postAction(url, body) {
+            let res;
+            try {
+                res = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify(body)
+                });
+            } catch (err) {
+                // Do NOT log out on temporary connection error!
+                if (cfg.isConnectionError(err)) {
+                    throw new Error(
+                        `Unable to reach the API at ${API_BASE_URL}. Please ensure the backend is running and try again. Your session is still active.`
+                    );
+                }
+                throw err;
+            }
+            let data;
+            try {
+                data = await res.json();
+            } catch (_) {
+                throw new Error(`Invalid response received from server (HTTP ${res.status}).`);
+            }
+            if (res.status === 401) {
+                cfg.clearOrgSession();
+                const msg = data.message || "Your session expired or is invalid. Please sign in again.";
+                showNoticeMessage(`Authorization error (401): ${msg}`, true);
+                throw new Error(msg);
+            }
+            if (res.status === 403) {
+                const msg = data.message || "Access denied. Organization authorization is required.";
+                showNoticeMessage(`Access denied (403): ${msg}`);
+                throw new Error(msg);
+            }
+            if (!res.ok || data.status !== "success") {
+                throw new Error(data.message || `Request failed (${res.status}).`);
+            }
+            return data;
+        }
 
+        function createEl(tag, text, className) {
+            const el = document.createElement(tag);
+            if (text !== undefined && text !== null) el.textContent = text;
+            if (className) el.className = className;
+            return el;
+        }
+
+        function normalizeStatus(status) {
+            return String(status || "pending").trim().toLowerCase().replace(/[\s_]+/g, "-");
+        }
+
+        function createStatusBadge(statusValue) {
+            const s = normalizeStatus(statusValue);
+            return createEl(
+                "span",
+                s.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
+                `record-status status-${s}`
+            );
+        }
+
+        function createStockBadge(statusText) {
+            const slug = String(statusText || "Out of Stock").toLowerCase().replace(/\s+/g, "-");
+            return createEl("span", statusText || "Out of Stock", `stock-badge stock-${slug}`);
+        }
+
+        function sortOldestFirst(records) {
+            return [...records].sort((a, b) => {
+                const ta = Date.parse(a.createdAt || "") || 0;
+                const tb = Date.parse(b.createdAt || "") || 0;
+                return ta - tb;
+            });
+        }
+
+        function addRecordDetails(card, record, fieldOrder) {
+            fieldOrder.forEach(([key, label]) => {
+                const value = record[key];
+                if (value === null || value === undefined || value === "") return;
+                card.appendChild(createEl("p", `${label}: ${typeof value === "object" ? JSON.stringify(value) : value}`));
+            });
+        }
+
+        function renderHistoryDetails(card, history) {
+            if (!Array.isArray(history) || history.length === 0) return;
+            const details = document.createElement("details");
+            details.className = "history-details";
+            details.appendChild(createEl("summary", `Change History (${history.length})`));
+            history.forEach(entry => {
+                const row = createEl("div", null, "history-entry");
+                row.appendChild(createEl("strong", entry.summary || "Requirement updated"));
+                row.appendChild(createEl("small", `${entry.changedAt || ""} · By: ${entry.changedBy || "org"} · Reason: ${entry.reason || "—"}`));
+                details.appendChild(row);
+            });
+            card.appendChild(details);
+        }
+
+        // =========================================
+        // ALERTS & NOTIFICATIONS
+        // =========================================
+        function renderOrgAlerts(notifications) {
+            const container = document.getElementById("orgAlertsContainer");
+            container.replaceChildren();
+            if (!notifications || notifications.length === 0) {
+                container.appendChild(createEl("p", "No alerts or requirement-change notifications yet."));
+                return;
+            }
+            notifications.slice(0, 10).forEach(note => {
+                const item = createEl("div", null, `alert-item alert-${note.severity || "info"} ${note.read ? "alert-read" : ""}`);
+                const header = createEl("div", null, "alert-item-header");
+                header.appendChild(createEl("strong", note.title));
+                header.appendChild(createEl("span", note.read ? "Read" : "New", note.read ? "badge-muted" : "badge-urgent"));
+                item.appendChild(header);
+                item.appendChild(createEl("p", note.message));
+                if (note.createdAt) item.appendChild(createEl("small", note.createdAt));
+                if (!note.read) {
+                    const btn = createEl("button", "Mark as Read", "btn-outline-sm");
+                    btn.type = "button";
+                    btn.style.marginTop = "8px";
+                    btn.addEventListener("click", async () => {
+                        btn.disabled = true;
+                        await postAction(ACK_NOTIF_API_URL, { notificationId: note.id });
+                        await loadDashboard();
+                    });
+                    item.appendChild(btn);
+                }
+                container.appendChild(item);
+            });
+        }
+
+        // =========================================
+        // COLLECTION POINT INVENTORY
+        // =========================================
+        function renderCollectionPointInventory(collectionPoints) {
+            const container = document.getElementById("inventoryByCollectionPoint");
             container.replaceChildren();
 
-            if (!records || records.length === 0) {
-
-                const message = document.createElement("p");
-
-                message.textContent = emptyMessage;
-
-                container.appendChild(message);
-
+            if (!collectionPoints || collectionPoints.length === 0) {
+                container.appendChild(createEl("p", "No collection points configured yet. Add one above."));
                 return;
             }
 
-            records.forEach(record => {
+            collectionPoints.forEach(cp => {
+                const card = createEl("div", null, "cp-inventory-card");
+                const header = createEl("div", null, "cp-card-header");
+                const titleBox = document.createElement("div");
+                titleBox.appendChild(createEl("h4", cp.name));
+                titleBox.appendChild(createEl("small", cp.location));
+                header.appendChild(titleBox);
 
-                const card = document.createElement("div");
+                const totals = cp.totals || { totalDonated: 0, available: 0, reserved: 0, delivered: 0 };
+                const strip = createEl("div", null, "cp-totals-strip");
+                strip.appendChild(createEl("span", `Total: ${totals.totalDonated}`));
+                strip.appendChild(createEl("span", `Available: ${totals.available}`));
+                strip.appendChild(createEl("span", `Reserved: ${totals.reserved}`));
+                strip.appendChild(createEl("span", `Delivered: ${totals.delivered}`));
+                strip.appendChild(createStockBadge(cp.stockStatus));
+                header.appendChild(strip);
+                card.appendChild(header);
 
-                card.className = "record-card";
-
-
-                // Record heading
-
-                const heading = document.createElement("h4");
-
-                heading.textContent =
-                    record.name ||
-                    record.donorName ||
-                    record.shelterName ||
-                    record.fullName ||
-                    "Submission";
-
-                card.appendChild(heading);
-
-
-                // Record details
-
-                Object.entries(record).forEach(([key, value]) => {
-
-                    if (
-                        [
-                            "id",
-                            "type",
-                            "name",
-                            "donorName",
-                            "shelterName",
-                            "fullName"
-                        ].includes(key) ||
-                        value === null ||
-                        value === undefined
-                    ) {
-                        return;
-                    }
-
-                    const detail = document.createElement("p");
-
-                    const label = key
-                        .replace(/([A-Z])/g, " $1")
-                        .replace(/^./, char => char.toUpperCase());
-
-                    detail.textContent =
-                        `${label}: ${typeof value === "object"
-                            ? JSON.stringify(value)
-                            : value}`;
-
-                    card.appendChild(detail);
-
-                });
-
-
-                // Record status
-
-                const status = document.createElement("span");
-
-                status.className = "record-status";
-
-                status.textContent =
-                    record.status || "Pending";
-
-                card.appendChild(status);
-
-
-                // Approval button for pending shelter requests
-
-                if (
-                    containerId === "requestRecords" &&
-                    record.status === "pending"
-                ) {
-
-                    const button = document.createElement("button");
-
-                    button.className = "approve-button";
-
-                    button.textContent = "Approve Request";
-
-                    button.style.marginTop = "12px";
-
-                    button.addEventListener("click", async () => {
-
-                        button.disabled = true;
-
-                        button.textContent = "Approving...";
-
-                        try {
-
-                            const result = await fetch(APPROVE_API_URL, {
-
-                                method: "POST",
-
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "Authorization": `Bearer ${accessToken}`
-                                },
-
-                                body: JSON.stringify({
-                                    requestId: record.id
-                                })
-
-                            });
-
-                            const data = await result.json();
-
-                            if (
-                                !result.ok ||
-                                data.status !== "success"
-                            ) {
-
-                                throw new Error(
-                                    data.message || "Request approval failed."
-                                );
-
-                            }
-
-                            alert("Shelter request approved successfully!");
-
-                            await loadDashboard();
-
-                        } catch (error) {
-
-                            console.error("Approval error:", error);
-
-                            alert(
-                                error.message ||
-                                "Unable to approve shelter request."
-                            );
-
-                            button.disabled = false;
-
-                            button.textContent = "Approve Request";
-
-                        }
-
+                const items = cp.items || [];
+                if (items.length === 0) {
+                    card.appendChild(createEl("p", "No verified inventory at this collection point yet."));
+                } else {
+                    const wrap = createEl("div", null, "inventory-table-wrap");
+                    const table = createEl("table", null, "inventory-table");
+                    const thead = document.createElement("thead");
+                    const headRow = document.createElement("tr");
+                    ["Essential Type", "Total Donated", "Available", "Reserved", "Delivered", "Status"].forEach(col => {
+                        headRow.appendChild(createEl("th", col));
                     });
+                    thead.appendChild(headRow);
+                    table.appendChild(thead);
 
-                    card.appendChild(button);
-
+                    const tbody = document.createElement("tbody");
+                    items.forEach(item => {
+                        const tr = document.createElement("tr");
+                        tr.appendChild(createEl("td", item.essentialLabel || item.essentialType));
+                        tr.appendChild(createEl("td", String(item.totalDonated)));
+                        tr.appendChild(createEl("td", String(item.available)));
+                        tr.appendChild(createEl("td", String(item.reserved)));
+                        tr.appendChild(createEl("td", String(item.delivered)));
+                        const statusTd = document.createElement("td");
+                        statusTd.appendChild(createStockBadge(item.stockStatus));
+                        tr.appendChild(statusTd);
+                        tbody.appendChild(tr);
+                    });
+                    table.appendChild(tbody);
+                    wrap.appendChild(table);
+                    card.appendChild(wrap);
                 }
 
                 container.appendChild(card);
-
             });
-
         }
 
+        document.getElementById("addCollectionPointForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            try {
+                await postAction(CREATE_CP_API_URL, {
+                    name: document.getElementById("newCpName").value.trim(),
+                    location: document.getElementById("newCpLocation").value.trim(),
+                    description: document.getElementById("newCpDescription").value.trim()
+                });
+                event.target.reset();
+                alert("Collection point added!");
+                await loadDashboard();
+            } catch (err) {
+                alert(err.message);
+            }
+        });
 
-        // Render donations with organization verification controls
+        // =========================================
+        // DONATION MANAGEMENT
+        // =========================================
+        function createDonationActionButton(text, className, action, record, successMessage) {
+            const btn = createEl("button", text, className);
+            btn.type = "button";
+            btn.addEventListener("click", async () => {
+                if (action === "reject" && !confirm("Are you sure you want to reject this donation?")) return;
+                btn.disabled = true;
+                btn.textContent = "Please wait...";
+                try {
+                    const url = action === "accept" ? ACCEPT_API_URL : REJECT_DONATION_API_URL;
+                    await postAction(url, { donationId: record.id });
+                    alert(successMessage);
+                    await loadDashboard();
+                } catch (err) {
+                    alert(err.message);
+                    btn.disabled = false;
+                    btn.textContent = text;
+                }
+            });
+            return btn;
+        }
+
+        function createVerificationControls(record) {
+            const controls = createEl("div", null, "verify-controls");
+            controls.appendChild(createEl("label", "Collection point receiving stock"));
+
+            const cpSelect = document.createElement("select");
+            cpSelect.className = "dashboard-select";
+            currentCollectionPoints.forEach(cp => {
+                const opt = document.createElement("option");
+                opt.value = cp.id;
+                opt.textContent = `${cp.name} (${cp.location})`;
+                if (cp.id === record.collectionPointId) opt.selected = true;
+                cpSelect.appendChild(opt);
+            });
+            controls.appendChild(cpSelect);
+
+            controls.appendChild(createEl("label", "Actual quantity physically received"));
+            const qtyInput = document.createElement("input");
+            qtyInput.type = "number";
+            qtyInput.min = "1";
+            qtyInput.step = "1";
+            qtyInput.value = record.quantity || "";
+            controls.appendChild(qtyInput);
+
+            const btn = createEl("button", "Verify & Add to Inventory", "verify-button");
+            btn.type = "button";
+            btn.addEventListener("click", async () => {
+                const received = Number(qtyInput.value);
+                if (!Number.isInteger(received) || received <= 0) {
+                    alert("Please enter a valid received quantity.");
+                    return;
+                }
+                btn.disabled = true;
+                btn.textContent = "Verifying...";
+                try {
+                    await postAction(VERIFY_API_URL, {
+                        donationId: record.id,
+                        quantityReceived: received,
+                        collectionPointId: cpSelect.value || undefined
+                    });
+                    alert("Donation verified and collection point inventory updated!");
+                    await loadDashboard();
+                } catch (err) {
+                    alert(err.message);
+                    btn.disabled = false;
+                    btn.textContent = "Verify & Add to Inventory";
+                }
+            });
+            controls.appendChild(btn);
+            return controls;
+        }
 
         function renderDonationRecords(records) {
-
             const container = document.getElementById("donationRecords");
-
             container.replaceChildren();
-
             if (!records || records.length === 0) {
+                container.appendChild(createEl("p", "No donation submissions received yet."));
+                return;
+            }
+            sortOldestFirst(records).forEach(record => {
+                const card = createEl("div", null, "record-card");
+                card.appendChild(createEl("h4", record.donorName || record.name || "Donation"));
+                addRecordDetails(card, record, [
+                    ["itemType", "Item Type"],
+                    ["otherItemDescription", "Other Description"],
+                    ["quantity", "Pledged Quantity"],
+                    ["verifiedQuantity", "Verified Quantity"],
+                    ["collectionPointName", "Collection Point"],
+                    ["condition", "Condition"],
+                    ["collection", "Collection"],
+                    ["location", "Location"],
+                    ["phone", "Phone"],
+                    ["email", "Email"],
+                    ["createdAt", "Created At"],
+                    ["verifiedAt", "Verified At"]
+                ]);
+                card.appendChild(createStatusBadge(record.status));
 
-                container.textContent =
-                    "No donation submissions received yet.";
+                const status = normalizeStatus(record.status);
+                if (status === "pending") {
+                    const actions = createEl("div", null, "action-buttons");
+                    actions.appendChild(createDonationActionButton("Accept Donation", "accept-button", "accept", record, "Donation accepted!"));
+                    actions.appendChild(createDonationActionButton("Reject Donation", "reject-button", "reject", record, "Donation rejected."));
+                    card.appendChild(actions);
+                } else if (status === "accepted") {
+                    card.appendChild(createVerificationControls(record));
+                }
+                container.appendChild(card);
+            });
+        }
 
+        // =========================================
+        // SHELTER REQUESTS (with mid-route updates & cancellation)
+        // =========================================
+        function renderShelterRequests(records) {
+            const container = document.getElementById("requestRecords");
+            container.replaceChildren();
+            if (!records || records.length === 0) {
+                container.appendChild(createEl("p", "No help requests received yet."));
                 return;
             }
 
-            records.forEach(record => {
+            sortOldestFirst(records).forEach(record => {
+                const status = normalizeStatus(record.status);
+                const card = createEl("div", null, `record-card ${record.hasPendingChange ? "card-highlight-change" : ""}`);
+                card.appendChild(createEl("h4", record.shelterName || record.requesterName || "Shelter Request"));
 
-                const card = document.createElement("div");
+                addRecordDetails(card, record, [
+                    ["requesterType", "Requester Type"],
+                    ["essentialLabel", "Essential"],
+                    ["essentialQuantity", "Required Quantity"],
+                    ["reservedQuantity", "Reserved Quantity"],
+                    ["deliveredQuantity", "Delivered Quantity"],
+                    ["multipleEssentials", "Multiple Essentials"],
+                    ["collectionPointName", "Collection Point"],
+                    ["claimedByName", "Assigned Volunteer"],
+                    ["peopleCount", "People Count"],
+                    ["location", "Location"],
+                    ["phone", "Phone"],
+                    ["reason", "Reason"],
+                    ["lastChangeSummary", "Latest Change"]
+                ]);
 
-                card.className = "record-card";
+                card.appendChild(createStatusBadge(record.status));
 
-                const heading = document.createElement("h4");
-
-                heading.textContent =
-                    record.name ||
-                    record.donorName ||
-                    record.fullName ||
-                    "Donation";
-
-                card.appendChild(heading);
-
-                Object.entries(record).forEach(([key, value]) => {
-
-                    if (
-                        [
-                            "id",
-                            "type",
-                            "name",
-                            "donorName",
-                            "fullName",
-                            "status"
-                        ].includes(key) ||
-                        value === null ||
-                        value === undefined
-                    ) return;
-
-                    const detail = document.createElement("p");
-
-                    const label = key
-                        .replace(/([A-Z])/g, " $1")
-                        .replace(/^./, char => char.toUpperCase());
-
-                    detail.textContent =
-                        `${label}: ${typeof value === "object"
-                            ? JSON.stringify(value)
-                            : value}`;
-
-                    card.appendChild(detail);
-
-                });
-
-                const status = document.createElement("span");
-
-                status.className = "record-status";
-
-                status.textContent = record.status || "Pending";
-
-                card.appendChild(status);
-
-
-                // Only pending donations can be verified.
-
-                if (record.status === "pending") {
-
-                    const controls = document.createElement("div");
-
-                    controls.className = "verify-controls";
-
-                    const label = document.createElement("label");
-
-                    label.textContent =
-                        "Actual quantity physically received";
-
-                    const quantity = document.createElement("input");
-
-                    quantity.type = "number";
-
-                    quantity.min = "1";
-
-                    quantity.step = "1";
-
-                    quantity.placeholder =
-                        "Enter quantity received";
-
-                    quantity.value = record.quantity || "";
-
-                    const button = document.createElement("button");
-
-                    button.className = "verify-button";
-
-                    button.textContent =
-                        "Verify & Add to Inventory";
-
-                    button.addEventListener("click", async () => {
-
-                        const received = Number(quantity.value);
-
-                        if (
-                            !Number.isInteger(received) ||
-                            received <= 0
-                        ) {
-
-                            alert(
-                                "Please enter a valid received quantity."
-                            );
-
-                            return;
-                        }
-
-                        button.disabled = true;
-
-                        button.textContent = "Verifying...";
-
-                        try {
-
-                            const result = await fetch(VERIFY_API_URL, {
-
-                                method: "POST",
-
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "Authorization": `Bearer ${accessToken}`
-                                },
-
-                                body: JSON.stringify({
-                                    donationId: record.id,
-                                    quantityReceived: received
-                                })
-
-                            });
-
-                            const data = await result.json();
-
-                            if (
-                                !result.ok ||
-                                data.status !== "success"
-                            ) {
-
-                                throw new Error(
-                                    data.message ||
-                                    "Verification failed."
-                                );
-
-                            }
-
-                            alert(
-                                "Donation verified and inventory updated!"
-                            );
-
-                            await loadDashboard();
-
-                        } catch (error) {
-
-                            console.error(
-                                "Verification error:",
-                                error
-                            );
-
-                            alert(
-                                error.message ||
-                                "Unable to verify donation."
-                            );
-
-                            button.disabled = false;
-
-                            button.textContent =
-                                "Verify & Add to Inventory";
-
-                        }
-
+                if (status === "pending") {
+                    const approveBox = createEl("div", null, "verify-controls");
+                    approveBox.appendChild(createEl("label", "Assign Collection Point (optional)"));
+                    const cpSelect = document.createElement("select");
+                    cpSelect.className = "dashboard-select";
+                    const anyOpt = document.createElement("option");
+                    anyOpt.value = "";
+                    anyOpt.textContent = "— Choose at claim time —";
+                    cpSelect.appendChild(anyOpt);
+                    currentCollectionPoints.forEach(cp => {
+                        const opt = document.createElement("option");
+                        opt.value = cp.id;
+                        opt.textContent = `${cp.name} (${cp.location})`;
+                        cpSelect.appendChild(opt);
                     });
+                    approveBox.appendChild(cpSelect);
 
-                    controls.appendChild(label);
-
-                    controls.appendChild(quantity);
-
-                    controls.appendChild(button);
-
-                    card.appendChild(controls);
-
-                }
-
-                container.appendChild(card);
-
-            });
-
-        }
-
-
-        // Load dashboard data from AWS
-
-        async function loadDashboard() {
-
-            const notice =
-                document.getElementById("dataNotice");
-
-            try {
-
-                const response = await fetch(API_URL, {
-
-                    method: "GET",
-
-                    headers: {
-                        "Authorization": `Bearer ${accessToken}`
+                    let mappedSelect = null;
+                    if (record.essentialType === "multiple") {
+                        approveBox.appendChild(createEl("label", "Map to inventory essential type"));
+                        mappedSelect = document.createElement("select");
+                        mappedSelect.className = "dashboard-select";
+                        ["blankets", "jackets", "winter-clothing", "beds"].forEach(t => {
+                            const o = document.createElement("option");
+                            o.value = t;
+                            o.textContent = t.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+                            mappedSelect.appendChild(o);
+                        });
+                        approveBox.appendChild(mappedSelect);
                     }
 
+                    const actions = createEl("div", null, "action-buttons");
+                    const approveBtn = createEl("button", "Approve Request", "approve-button");
+                    approveBtn.type = "button";
+                    approveBtn.addEventListener("click", async () => {
+                        approveBtn.disabled = true;
+                        try {
+                            await postAction(APPROVE_API_URL, {
+                                requestId: record.id,
+                                collectionPointId: cpSelect.value || undefined,
+                                essentialType: mappedSelect ? mappedSelect.value : undefined
+                            });
+                            alert("Shelter request approved!");
+                            await loadDashboard();
+                        } catch (err) {
+                            alert(err.message);
+                            approveBtn.disabled = false;
+                        }
+                    });
+                    const rejectBtn = createEl("button", "Reject Request", "reject-button");
+                    rejectBtn.type = "button";
+                    rejectBtn.addEventListener("click", async () => {
+                        if (!confirm("Reject this shelter request?")) return;
+                        rejectBtn.disabled = true;
+                        try {
+                            await postAction(REJECT_REQUEST_API_URL, { requestId: record.id });
+                            alert("Shelter request rejected.");
+                            await loadDashboard();
+                        } catch (err) {
+                            alert(err.message);
+                            rejectBtn.disabled = false;
+                        }
+                    });
+                    actions.append(approveBtn, rejectBtn);
+                    approveBox.appendChild(actions);
+                    card.appendChild(approveBox);
+                }
+
+                // Mid-route / post-approval requirement update & cancellation
+                if (["pending", "approved", "claimed", "in-transit"].includes(status)) {
+                    const mgmtActions = createEl("div", null, "action-buttons");
+                    const editToggleBtn = createEl("button", "Update Requirement", "warn-button");
+                    editToggleBtn.type = "button";
+                    const cancelBtn = createEl("button", "Cancel Request", "reject-button");
+                    cancelBtn.type = "button";
+
+                    const editor = createEl("form", null, "inline-editor-form");
+                    editor.hidden = true;
+                    if (status === "claimed" || status === "in-transit") {
+                        editor.appendChild(createEl(
+                            "p",
+                            `⚠️ This request is currently ${status.replace("-", " ")}. Updating quantity recalculates reserved stock atomically, records history, and notifies the assigned volunteer.`,
+                            "auth-helper-text"
+                        ));
+                    }
+                    editor.appendChild(createEl("label", "Updated quantity *"));
+                    const newQty = document.createElement("input");
+                    newQty.type = "number";
+                    newQty.min = "1";
+                    newQty.value = record.essentialQuantity;
+                    newQty.required = true;
+                    editor.appendChild(newQty);
+
+                    editor.appendChild(createEl("label", "Updated location"));
+                    const newLoc = document.createElement("input");
+                    newLoc.type = "text";
+                    newLoc.value = record.location || "";
+                    editor.appendChild(newLoc);
+
+                    editor.appendChild(createEl("label", "Reason for change *"));
+                    const changeReason = document.createElement("textarea");
+                    changeReason.rows = 2;
+                    changeReason.placeholder = "E.g., Shelter reduced count from 15 to 10 blankets.";
+                    changeReason.required = true;
+                    editor.appendChild(changeReason);
+
+                    const saveRow = createEl("div", null, "action-buttons");
+                    const saveBtn = createEl("button", "Save Change Safely", "accept-button");
+                    saveBtn.type = "submit";
+                    const hideBtn = createEl("button", "Close", "btn-outline-sm");
+                    hideBtn.type = "button";
+                    hideBtn.addEventListener("click", () => { editor.hidden = true; });
+                    saveRow.append(saveBtn, hideBtn);
+                    editor.appendChild(saveRow);
+
+                    editToggleBtn.addEventListener("click", () => { editor.hidden = !editor.hidden; });
+                    editor.addEventListener("submit", async (ev) => {
+                        ev.preventDefault();
+                        saveBtn.disabled = true;
+                        saveBtn.textContent = "Updating...";
+                        try {
+                            await postAction(UPDATE_REQUEST_API_URL, {
+                                requestId: record.id,
+                                essentialQuantity: Number(newQty.value),
+                                location: newLoc.value.trim(),
+                                reason: changeReason.value.trim(),
+                                expectedVersion: record.version
+                            });
+                            alert("Requirement updated! Reserved stock recalculated and volunteer notified (if assigned).");
+                            await loadDashboard();
+                        } catch (err) {
+                            alert(err.message);
+                            saveBtn.disabled = false;
+                            saveBtn.textContent = "Save Change Safely";
+                        }
+                    });
+
+                    cancelBtn.addEventListener("click", async () => {
+                        const reason = prompt("Reason for cancelling this request? Any reserved stock will be safely released back to available stock.");
+                        if (reason === null) return;
+                        cancelBtn.disabled = true;
+                        try {
+                            const res = await postAction(CANCEL_REQUEST_API_URL, {
+                                requestId: record.id,
+                                reason: reason.trim() || "Cancelled by organization.",
+                                expectedVersion: record.version
+                            });
+                            const released = res.data?.stockReleased || 0;
+                            alert(`Request cancelled safely.${released > 0 ? ` Released ${released} reserved unit(s) back to inventory.` : ""}`);
+                            await loadDashboard();
+                        } catch (err) {
+                            alert(err.message);
+                            cancelBtn.disabled = false;
+                        }
+                    });
+
+                    mgmtActions.append(editToggleBtn, cancelBtn);
+                    card.appendChild(mgmtActions);
+                    card.appendChild(editor);
+                }
+
+                renderHistoryDetails(card, record.changeHistory);
+                container.appendChild(card);
+            });
+        }
+
+        // =========================================
+        // VOLUNTEER MANAGEMENT
+        // =========================================
+        function renderVolunteerManagement(volunteers) {
+            const container = document.getElementById("volunteerManagementRecords");
+            container.replaceChildren();
+
+            const list = volunteers || [];
+            const pending = list.filter(v => normalizeStatus(v.status) === "pending");
+            const verified = list.filter(v => normalizeStatus(v.status) === "verified");
+            const rejected = list.filter(v => normalizeStatus(v.status) === "rejected");
+            currentVerifiedVolunteers = verified;
+
+            const groups = [
+                { title: `Pending Verification (${pending.length})`, items: pending, mode: "pending" },
+                { title: `Verified Volunteers (${verified.length})`, items: verified, mode: "verified" },
+                { title: `Rejected Registrations (${rejected.length})`, items: rejected, mode: "rejected" }
+            ];
+
+            groups.forEach(group => {
+                container.appendChild(createEl("div", group.title, "subsection-title"));
+                const grid = createEl("div", null, "records-container");
+                if (group.items.length === 0) {
+                    grid.appendChild(createEl("p", `No volunteers in this category.`));
+                } else {
+                    group.items.forEach(vol => {
+                        const card = createEl("div", null, "record-card");
+                        card.appendChild(createEl("h4", vol.volunteerName || "Volunteer"));
+                        addRecordDetails(card, vol, [
+                            ["email", "Email"],
+                            ["phone", "Phone"],
+                            ["volunteerType", "Role Preference"],
+                            ["location", "Preferred Area"],
+                            ["availability", "Availability"],
+                            ["message", "Notes"],
+                            ["verifiedAt", "Verified At"],
+                            ["rejectionReason", "Rejection Reason"]
+                        ]);
+                        card.appendChild(createStatusBadge(vol.status));
+
+                        if (group.mode === "pending") {
+                            const actions = createEl("div", null, "action-buttons");
+                            const verifyBtn = createEl("button", "Verify Volunteer", "accept-button");
+                            verifyBtn.type = "button";
+                            verifyBtn.addEventListener("click", async () => {
+                                verifyBtn.disabled = true;
+                                try {
+                                    const res = await postAction(VERIFY_VOLUNTEER_API_URL, { volunteerId: vol.id });
+                                    const code = res.data?.verificationCode;
+                                    const banner = document.getElementById("issuedCodeBanner");
+                                    if (code) {
+                                        banner.hidden = false;
+                                        banner.replaceChildren();
+                                        banner.appendChild(createEl("strong", `Volunteer Verified: ${vol.volunteerName} (${vol.email}) — `));
+                                        banner.appendChild(document.createTextNode("One-time activation code for 'Set Password': "));
+                                        banner.appendChild(createEl("code", code));
+                                    }
+                                    await loadDashboard();
+                                } catch (err) {
+                                    alert(err.message);
+                                    verifyBtn.disabled = false;
+                                }
+                            });
+
+                            const rejectBtn = createEl("button", "Reject", "reject-button");
+                            rejectBtn.type = "button";
+                            rejectBtn.addEventListener("click", async () => {
+                                const reason = prompt("Reason for rejecting this volunteer registration?");
+                                if (reason === null) return;
+                                rejectBtn.disabled = true;
+                                try {
+                                    await postAction(REJECT_VOLUNTEER_API_URL, {
+                                        volunteerId: vol.id,
+                                        reason: reason.trim()
+                                    });
+                                    await loadDashboard();
+                                } catch (err) {
+                                    alert(err.message);
+                                    rejectBtn.disabled = false;
+                                }
+                            });
+
+                            actions.append(verifyBtn, rejectBtn);
+                            card.appendChild(actions);
+                        }
+                        grid.appendChild(card);
+                    });
+                }
+                container.appendChild(grid);
+            });
+        }
+
+        // =========================================
+        // VOLUNTEER PICKUP CLAIMS
+        // =========================================
+        function renderVolunteerClaims(records) {
+            const container = document.getElementById("volunteerClaimsRecords");
+            container.replaceChildren();
+
+            if (!records || records.length === 0) {
+                const empty = createEl("div", null, "empty-state");
+                empty.appendChild(createEl("div", "🙋", "empty-icon"));
+                empty.appendChild(createEl("h4", "No pickup claims yet"));
+                empty.appendChild(createEl("p", "Volunteer pickup assignments will appear here once verified volunteers claim approved requests."));
+                container.appendChild(empty);
+                return;
+            }
+
+            sortOldestFirst(records).forEach(pickup => {
+                const status = normalizeStatus(pickup.status);
+                const card = createEl("div", null, `record-card ${pickup.hasUnreadChange ? "card-highlight-change" : ""}`);
+                card.appendChild(createEl("h4", pickup.shelterName || pickup.requesterName || "Pickup Assignment"));
+                addRecordDetails(card, pickup, [
+                    ["volunteerName", "Volunteer"],
+                    ["volunteerPhone", "Volunteer Phone"],
+                    ["collectionPointName", "Collection Point"],
+                    ["location", "Destination"],
+                    ["essentialLabel", "Essential"],
+                    ["essentialQuantity", "Required Quantity"],
+                    ["reservedQuantity", "Reserved Stock"],
+                    ["createdAt", "Claimed At"],
+                    ["lastChangeSummary", "Latest Change"]
+                ]);
+                card.appendChild(createStatusBadge(pickup.status));
+
+                if (status === "claimed" || status === "in-transit") {
+                    const controls = createEl("div", null, "verify-controls");
+                    const releaseBtn = createEl("button", "Release Back to Pool", "warn-button");
+                    releaseBtn.type = "button";
+                    releaseBtn.addEventListener("click", async () => {
+                        if (!confirm("Release this pickup back to the approved pool and return its reserved stock to available inventory?")) return;
+                        releaseBtn.disabled = true;
+                        try {
+                            await postAction(REASSIGN_PICKUP_API_URL, {
+                                pickupId: pickup.pickupId,
+                                mode: "release_to_pool",
+                                reason: "Released by organization for re-claiming."
+                            });
+                            await loadDashboard();
+                        } catch (err) {
+                            alert(err.message);
+                            releaseBtn.disabled = false;
+                        }
+                    });
+                    controls.appendChild(releaseBtn);
+
+                    const otherVols = currentVerifiedVolunteers.filter(v => v.id !== pickup.volunteerId);
+                    if (otherVols.length > 0) {
+                        const row = createEl("div", null, "action-buttons");
+                        const sel = document.createElement("select");
+                        sel.className = "dashboard-select";
+                        otherVols.forEach(v => {
+                            const o = document.createElement("option");
+                            o.value = v.id;
+                            o.textContent = `${v.volunteerName} (${v.location})`;
+                            sel.appendChild(o);
+                        });
+                        const reassignBtn = createEl("button", "Reassign Volunteer", "approve-button");
+                        reassignBtn.type = "button";
+                        reassignBtn.addEventListener("click", async () => {
+                            reassignBtn.disabled = true;
+                            try {
+                                await postAction(REASSIGN_PICKUP_API_URL, {
+                                    pickupId: pickup.pickupId,
+                                    mode: "reassign_volunteer",
+                                    newVolunteerId: sel.value,
+                                    reason: "Reassigned by organization."
+                                });
+                                await loadDashboard();
+                            } catch (err) {
+                                alert(err.message);
+                                reassignBtn.disabled = false;
+                            }
+                        });
+                        row.append(sel, reassignBtn);
+                        controls.appendChild(row);
+                    }
+                    card.appendChild(controls);
+                }
+                renderHistoryDetails(card, pickup.changeHistory);
+                container.appendChild(card);
+            });
+        }
+
+        // =========================================
+        // DELIVERY TRACKING
+        // =========================================
+        function renderDeliveryRecords(records) {
+            const container = document.getElementById("deliveryRecords");
+            container.replaceChildren();
+
+            const filtered = (records || []).filter(d => {
+                const s = normalizeStatus(d.status);
+                if (activeDeliveryFilter === "active") return s === "claimed" || s === "in-transit";
+                if (activeDeliveryFilter === "delivered") return s === "delivered";
+                if (activeDeliveryFilter === "cancelled") return s === "cancelled";
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                const empty = createEl("div", null, "empty-state");
+                empty.appendChild(createEl("div", "🚚", "empty-icon"));
+                empty.appendChild(createEl("h4", "No matching deliveries"));
+                empty.appendChild(createEl("p", "Claimed pickups and their delivery progress will appear here."));
+                container.appendChild(empty);
+                return;
+            }
+
+            sortOldestFirst(filtered).forEach(delivery => {
+                const card = createEl("div", null, `record-card ${delivery.hasUnreadChange ? "card-highlight-change" : ""}`);
+                card.appendChild(createEl("h4", delivery.shelterName || delivery.requesterName || "Delivery"));
+                addRecordDetails(card, delivery, [
+                    ["volunteerName", "Assigned Volunteer"],
+                    ["volunteerPhone", "Volunteer Phone"],
+                    ["collectionPointName", "Collection Point"],
+                    ["location", "Destination"],
+                    ["essentialLabel", "Essential"],
+                    ["essentialQuantity", "Required Quantity"],
+                    ["reservedQuantity", "Reserved Quantity"],
+                    ["deliveredQuantity", "Delivered Quantity"],
+                    ["createdAt", "Claimed At"],
+                    ["startedAt", "Started At"],
+                    ["deliveredAt", "Completed At"],
+                    ["cancelledAt", "Cancelled At"],
+                    ["lastChangeSummary", "Latest Change"]
+                ]);
+                card.appendChild(createStatusBadge(delivery.status));
+                renderHistoryDetails(card, delivery.changeHistory);
+                container.appendChild(card);
+            });
+        }
+
+        // =========================================
+        // LOAD DASHBOARD DATA
+        // =========================================
+        async function loadDashboard() {
+            showNoticeMessage("Refreshing organization dashboard data...");
+
+            let response;
+            try {
+                response = await fetch(API_URL, {
+                    method: "GET",
+                    headers: { "Authorization": `Bearer ${accessToken}` }
                 });
+            } catch (error) {
+                // Keep the valid session intact on temporary network/backend outage!
+                console.error("Dashboard connection error:", error);
+                showNoticeMessage(
+                    `Unable to reach the Blanket Run API at ${API_BASE_URL}. ` +
+                    (cfg.mode === "local"
+                        ? "Make sure Flask is running locally (http://127.0.0.1:5000) and click Refresh All to retry. You have NOT been signed out."
+                        : "Please check your network connection and click Refresh All to retry. You have NOT been signed out.")
+                );
+                return;
+            }
 
-                if (
-                    response.status === 401 ||
-                    response.status === 403
-                ) {
+            try {
+                const result = await response.json().catch(() => null);
 
-                    notice.textContent =
-                        "Your session could not be authorized. Please sign in again.";
+                if (response.status === 401) {
+                    cfg.clearOrgSession();
+                    const detail = (result && result.message) || "Your session could not be authorized.";
+                    showNoticeMessage(`Session unauthorized (401): ${detail}`, true);
+                    return;
+                }
 
+                if (response.status === 403) {
+                    const detail = (result && result.message) || "Organization authorization is required.";
+                    showNoticeMessage(`Access denied (403): ${detail}`, true);
                     return;
                 }
 
                 if (!response.ok) {
-
-                    throw new Error(
-                        `API request failed: ${response.status}`
-                    );
-
+                    const detail = (result && result.message) || `HTTP ${response.status}`;
+                    showNoticeMessage(`Server error loading dashboard (${detail}). Your session is still active — click Refresh All to retry.`);
+                    return;
                 }
 
-                const result = await response.json();
-
-                if (
-                    result.status !== "success" ||
-                    !result.data ||
-                    !result.data.summary
-                ) {
-
-                    throw new Error(
-                        "Invalid dashboard response from server."
-                    );
-
+                if (!result || result.status !== "success" || !result.data || !result.data.summary) {
+                    showNoticeMessage("Invalid dashboard response received from server. Click Refresh All to retry.");
+                    return;
                 }
 
-                const summary = result.data.summary;
+                const data = result.data;
+                const s = data.summary;
 
+                document.getElementById("pendingDonations").textContent = s.pendingDonations ?? 0;
+                document.getElementById("availableStock").textContent = s.availableStock ?? 0;
+                document.getElementById("reservedStock").textContent = s.reservedStock ?? 0;
+                document.getElementById("deliveredStock").textContent = s.deliveredStock ?? 0;
+                document.getElementById("pendingRequests").textContent = s.pendingRequests ?? 0;
+                document.getElementById("activeDeliveries").textContent = s.activeDeliveries ?? 0;
+                document.getElementById("pendingVolunteers").textContent = s.pendingVolunteers ?? 0;
+                document.getElementById("unreadAlerts").textContent = s.unreadAlerts ?? 0;
 
-                // Update summary cards
+                currentCollectionPoints = Array.isArray(data.collectionPoints) ? data.collectionPoints : [];
+                renderOrgAlerts(data.notifications || []);
+                renderCollectionPointInventory(currentCollectionPoints);
+                renderDonationRecords(data.donations || []);
+                renderShelterRequests(data.requests || []);
+                renderVolunteerManagement(data.volunteers || []);
 
-                document.getElementById(
-                    "pendingDonations"
-                ).textContent =
-                    summary.pendingDonations ?? 0;
+                const pickups = Array.isArray(data.pickups) ? data.pickups : [];
+                renderVolunteerClaims(pickups);
+                currentDeliveries = Array.isArray(data.deliveries) ? data.deliveries : pickups;
+                renderDeliveryRecords(currentDeliveries);
 
-                document.getElementById(
-                    "availableStock"
-                ).textContent =
-                    summary.availableStock ?? 0;
-
-                document.getElementById(
-                    "pendingRequests"
-                ).textContent =
-                    summary.pendingRequests ?? 0;
-
-                document.getElementById(
-                    "activeDeliveries"
-                ).textContent =
-                    summary.activeDeliveries ?? 0;
-
-
-                // Display donation records
-
-                renderDonationRecords(result.data.donations);
-
-
-                // Display shelter requests with approval controls
-
-                renderRecords(
-                    "requestRecords",
-                    result.data.requests,
-                    "No help requests received yet."
-                );
-
-
-                // Update connection notice
-
-                notice.textContent =
-                    "Dashboard data successfully loaded from AWS DynamoDB.";
-
-
-                console.log(
-                    "Dashboard data:",
-                    result.data
+                showNoticeMessage(
+                    cfg.mode === "local"
+                        ? `Dashboard loaded from local Flask transactional backend (${API_BASE_URL}).`
+                        : "Dashboard data successfully loaded from AWS DynamoDB."
                 );
 
             } catch (error) {
-
-                console.error(
-                    "Dashboard error:",
-                    error
-                );
-
-                notice.textContent =
-                    "Unable to load dashboard data. Please check your API connection and try again.";
-
-                document.getElementById("donationRecords").textContent =
-                    "Unable to load donation records.";
-
-                document.getElementById("requestRecords").textContent =
-                    "Unable to load help requests.";
-
+                console.error("Dashboard render error:", error);
+                showNoticeMessage(`Error displaying dashboard data: ${error.message || "Unknown error"}. Click Refresh All to retry.`);
             }
-
         }
 
+        document.getElementById("refreshDashboardBtn").addEventListener("click", loadDashboard);
 
-        // Start dashboard data loading
-
-        if (
-            isTokenValid(idToken) &&
-            isTokenValid(accessToken)
-        ) {
-
+        if (orgSession.valid) {
             loadDashboard();
-
         }
-
     </script>
 
 </body>

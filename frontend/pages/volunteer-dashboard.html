@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard | Blanket Run</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard-page">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+            <a href="../index.html" class="dashboard-brand">BLANKET RUN</a>
+            <p class="sidebar-label">VOLUNTEER PORTAL</p>
+
+            <nav class="sidebar-nav">
+                <a href="#alerts-section" class="active"><span>🔔</span> Alerts</a>
+                <a href="#available-pickups"><span>📦</span> Available Pickups</a>
+                <a href="#my-pickups"><span>🚚</span> My Pickups</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p id="sidebarVolunteerInfo">Verified Volunteer</p>
+                <button class="logout-button" id="volunteerLogoutButton" type="button">
+                    ↪ Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div>
+                    <span class="eyebrow">PRIVATE VOLUNTEER WORKSPACE</span>
+                    <h1>Volunteer Dashboard</h1>
+                    <p>Claim approved pickups, respond to requirement updates, and confirm deliveries.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar" id="volAvatar">V</div>
+                    <div>
+                        <strong id="volProfileName">Verified Volunteer</strong>
+                        <small id="volProfileEmail">Authenticated account</small>
+                    </div>
+                </div>
+            </header>
+
+            <div class="data-notice" id="volDataNotice">
+                Verifying session and loading pickup assignments...
+            </div>
+
+            <!-- SUMMARY STRIP -->
+            <section class="vol-summary-strip">
+                <article class="summary-card">
+                    <div class="summary-card-content">
+                        <h3>Available Requests</h3>
+                        <div class="summary-value" id="statAvailableCount">0</div>
+                    </div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-card-content">
+                        <h3>My Active Pickups</h3>
+                        <div class="summary-value" id="statActiveCount">0</div>
+                    </div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-card-content">
+                        <h3>Completed Deliveries</h3>
+                        <div class="summary-value" id="statDeliveredCount">0</div>
+                    </div>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-card-content">
+                        <h3>Unread Change Alerts</h3>
+                        <div class="summary-value" id="statAlertsCount">0</div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- CHANGE ALERTS / NOTIFICATIONS -->
+            <section class="dashboard-panel" id="alerts-section" hidden>
+                <div class="panel-heading">
+                    <h3>⚠️ Requirement Change & Delivery Alerts</h3>
+                </div>
+                <div id="volunteerAlertsContainer" class="alerts-list"></div>
+            </section>
+
+            <!-- AVAILABLE APPROVED PICKUP REQUESTS -->
+            <section class="dashboard-panel" id="available-pickups">
+                <div class="panel-heading">
+                    <h3>Available Approved Pickup Requests</h3>
+                    <button type="button" class="btn-outline-sm" id="refreshVolunteerData">
+                        Refresh ↻
+                    </button>
+                </div>
+                <p id="availableActionStatus" class="form-message" role="status" aria-live="polite"></p>
+                <div id="availableRequestsGrid" class="records-container">
+                    <p>Loading available pickup requests...</p>
+                </div>
+            </section>
+
+            <!-- MY CLAIMED PICKUPS & DELIVERIES -->
+            <section class="dashboard-panel" id="my-pickups">
+                <div class="panel-heading">
+                    <h3>My Claimed Pickups & Deliveries</h3>
+                </div>
+                <p id="myPickupActionStatus" class="form-message" role="status" aria-live="polite"></p>
+                <div id="myPickupsGrid" class="records-container">
+                    <p>Loading your claimed pickups...</p>
+                </div>
+            </section>
+
+            <footer class="site-footer">
+                <div class="footer-content">
+                    <div>
+                        <a href="../index.html" class="logo footer-logo">BLANKET RUN</a>
+                        <p>Making winters warmer, one delivery at a time.</p>
+                    </div>
+                    <div class="footer-bottom">
+                        <span>WINTER RELIEF INITIATIVE · 2026</span>
+                        <a href="../index.html">Back to home ↑</a>
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script>
+        const cfg = window.BLANKET_RUN_CONFIG;
+        const volSession = cfg.getVolunteerSession();
+        const accessToken = volSession.valid ? volSession.accessToken : null;
+
+        if (!volSession.valid) {
+            cfg.clearVolunteerSession();
+            window.location.replace("volunteer-login.html");
+        }
+
+        const headers = () => ({
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${accessToken}`
+        });
+
+        function logout() {
+            cfg.clearVolunteerSession();
+            window.location.replace("volunteer-login.html");
+        }
+
+        document.getElementById("volunteerLogoutButton").addEventListener("click", logout);
+
+        function setMsg(id, msg, kind) {
+            const el = document.getElementById(id);
+            el.textContent = msg || "";
+            el.className = kind ? `form-message ${kind}` : "form-message";
+        }
+
+        function createEl(tag, text, className) {
+            const el = document.createElement(tag);
+            if (text !== undefined && text !== null) el.textContent = text;
+            if (className) el.className = className;
+            return el;
+        }
+
+        function statusBadge(status) {
+            const norm = String(status || "claimed").toLowerCase().replace(/[\s_]+/g, "-");
+            const badge = createEl("span", norm.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()), `record-status status-${norm}`);
+            return badge;
+        }
+
+        async function apiRequest(path, options = {}) {
+            let res;
+            try {
+                res = await fetch(`${cfg.apiBaseUrl}${path}`, {
+                    ...options,
+                    headers: headers()
+                });
+            } catch (err) {
+                if (cfg.isConnectionError(err)) {
+                    throw new Error(
+                        `Unable to reach the Blanket Run API at ${cfg.apiBaseUrl}. Your session is still active — please ensure Flask is running and click Refresh.`
+                    );
+                }
+                throw err;
+            }
+            if (res.status === 401 || res.status === 403) {
+                const body = await res.json().catch(() => ({}));
+                if (res.status === 401 || (body.message || "").toLowerCase().includes("pending") || (body.message || "").toLowerCase().includes("rejected")) {
+                    alert(body.message || "Your volunteer session is not authorized. Please sign in again.");
+                    logout();
+                    throw new Error(body.message || "Unauthorized");
+                }
+                throw new Error(body.message || "Action forbidden.");
+            }
+            const data = await res.json();
+            if (!res.ok || data.status !== "success") {
+                throw new Error(data.message || `Request failed (${res.status}).`);
+            }
+            return data.data;
+        }
+
+        function renderAlerts(notifications) {
+            const section = document.getElementById("alerts-section");
+            const container = document.getElementById("volunteerAlertsContainer");
+            container.replaceChildren();
+
+            const unread = (notifications || []).filter(n => !n.read);
+            document.getElementById("statAlertsCount").textContent = unread.length;
+
+            if (!notifications || notifications.length === 0) {
+                section.hidden = true;
+                return;
+            }
+            section.hidden = false;
+
+            notifications.slice(0, 8).forEach(note => {
+                const card = createEl("div", null, `alert-item alert-${note.severity || "info"} ${note.read ? "alert-read" : ""}`);
+                const header = createEl("div", null, "alert-item-header");
+                header.appendChild(createEl("strong", note.title));
+                header.appendChild(createEl("span", note.read ? "Acknowledged" : "New", note.read ? "badge-muted" : "badge-urgent"));
+                card.appendChild(header);
+                card.appendChild(createEl("p", note.message));
+                if (note.createdAt) {
+                    card.appendChild(createEl("small", `Updated: ${note.createdAt}`));
+                }
+                if (!note.read && note.pickupId) {
+                    const ackBtn = createEl("button", "Acknowledge Change", "btn-outline-sm");
+                    ackBtn.type = "button";
+                    ackBtn.style.marginTop = "10px";
+                    ackBtn.addEventListener("click", () => acknowledgeChange(note.pickupId, ackBtn));
+                    card.appendChild(ackBtn);
+                }
+                container.appendChild(card);
+            });
+        }
+
+        function renderAvailableRequests(requests) {
+            const container = document.getElementById("availableRequestsGrid");
+            container.replaceChildren();
+            document.getElementById("statAvailableCount").textContent = (requests || []).length;
+
+            if (!requests || requests.length === 0) {
+                container.appendChild(createEl("p", "No approved pickup requests are available right now."));
+                return;
+            }
+
+            requests.forEach(req => {
+                const card = createEl("article", null, "record-card");
+                card.appendChild(createEl("h4", req.shelterName || req.requesterName || "Shelter Request"));
+
+                card.appendChild(createEl("p", `Location: ${req.location || "Not specified"}`));
+                card.appendChild(createEl("p", `People in need: ${req.peopleCount ?? "—"}`));
+                const essentialText = req.essentialType === "multiple"
+                    ? `Multiple (${req.multipleEssentials || "unspecified"})`
+                    : (req.essentialLabel || req.essentialType);
+                card.appendChild(createEl("p", `Essential: ${essentialText}`));
+                card.appendChild(createEl("p", `Requested quantity: ${req.essentialQuantity}`));
+
+                const options = req.stockOptions || [];
+                const canSelectCp = req.essentialType !== "multiple" && options.length > 0;
+                let cpSelect = null;
+
+                if (req.collectionPointId) {
+                    card.appendChild(createEl("p", `Assigned Collection Point: ${req.collectionPointName || req.collectionPointId}`));
+                }
+
+                if (canSelectCp) {
+                    const wrap = createEl("div", null, "verify-controls");
+                    wrap.appendChild(createEl("label", "Collection Point (live available stock)"));
+                    cpSelect = document.createElement("select");
+                    cpSelect.className = "dashboard-select";
+                    options.forEach(opt => {
+                        const o = document.createElement("option");
+                        o.value = opt.collectionPointId;
+                        o.textContent = `${opt.collectionPointName} — ${opt.available} available (${opt.stockStatus})`;
+                        if (opt.collectionPointId === req.collectionPointId) o.selected = true;
+                        cpSelect.appendChild(o);
+                    });
+                    wrap.appendChild(cpSelect);
+                    card.appendChild(wrap);
+                }
+
+                const claimBtn = createEl("button", "Claim This Pickup →", "approve-button");
+                claimBtn.type = "button";
+                claimBtn.style.marginTop = "12px";
+                claimBtn.style.width = "100%";
+                claimBtn.addEventListener("click", async () => {
+                    const selectedCp = cpSelect ? cpSelect.value : req.collectionPointId;
+                    if (!confirm(`Claim ${req.essentialQuantity} ${essentialText} for ${req.shelterName || req.requesterName}? Stock will be reserved atomically.`)) {
+                        return;
+                    }
+                    claimBtn.disabled = true;
+                    claimBtn.textContent = "Reserving stock...";
+                    setMsg("availableActionStatus", "", "");
+                    try {
+                        await apiRequest("/volunteer/claim-request", {
+                            method: "POST",
+                            body: JSON.stringify({
+                                requestId: req.id,
+                                collectionPointId: selectedCp || undefined,
+                                expectedVersion: req.version
+                            })
+                        });
+                        setMsg("availableActionStatus", "Pickup claimed and stock reserved atomically! Check 'My Claimed Pickups' below.", "success");
+                        await loadVolunteerPortal();
+                    } catch (err) {
+                        setMsg("availableActionStatus", err.message, "error");
+                        claimBtn.disabled = false;
+                        claimBtn.textContent = "Claim This Pickup →";
+                        await loadVolunteerPortal();
+                    }
+                });
+
+                card.appendChild(statusBadge(req.status));
+                card.appendChild(claimBtn);
+                container.appendChild(card);
+            });
+        }
+
+        function renderMyPickups(pickups) {
+            const container = document.getElementById("myPickupsGrid");
+            container.replaceChildren();
+
+            const active = (pickups || []).filter(p => p.status === "claimed" || p.status === "in_transit").length;
+            const delivered = (pickups || []).filter(p => p.status === "delivered").length;
+            document.getElementById("statActiveCount").textContent = active;
+            document.getElementById("statDeliveredCount").textContent = delivered;
+
+            if (!pickups || pickups.length === 0) {
+                container.appendChild(createEl("p", "You haven't claimed any pickups yet. Select an approved request above."));
+                return;
+            }
+
+            pickups.forEach(pickup => {
+                const card = createEl("article", null, `record-card ${pickup.hasUnreadChange ? "card-highlight-change" : ""}`);
+                card.appendChild(createEl("h4", pickup.shelterName || pickup.requesterName || "Pickup"));
+
+                if (pickup.hasUnreadChange) {
+                    const banner = createEl("div", null, "inline-change-alert");
+                    banner.appendChild(createEl("strong", "⚠️ Requirement Updated by Organization"));
+                    banner.appendChild(createEl("p", pickup.lastChangeSummary || "Please review the updated delivery details."));
+                    const ackBtn = createEl("button", "Acknowledge Change", "btn-outline-sm");
+                    ackBtn.type = "button";
+                    ackBtn.addEventListener("click", () => acknowledgeChange(pickup.pickupId, ackBtn));
+                    banner.appendChild(ackBtn);
+                    card.appendChild(banner);
+                }
+
+                card.appendChild(createEl("p", `Collection Point: ${pickup.collectionPointName || pickup.collectionPointId} (${pickup.collectionPointLocation || ""})`));
+                card.appendChild(createEl("p", `Destination: ${pickup.location || "Not specified"}`));
+                card.appendChild(createEl("p", `Essential: ${pickup.essentialLabel || pickup.essentialType}`));
+                card.appendChild(createEl("p", `Current Required Quantity: ${pickup.essentialQuantity} (Reserved: ${pickup.reservedQuantity ?? 0})`));
+                if (pickup.deliveredQuantity > 0) {
+                    card.appendChild(createEl("p", `Delivered Quantity: ${pickup.deliveredQuantity}`));
+                }
+                if (pickup.createdAt) card.appendChild(createEl("p", `Claimed At: ${pickup.createdAt}`));
+                if (pickup.startedAt) card.appendChild(createEl("p", `Started At: ${pickup.startedAt}`));
+                if (pickup.deliveredAt) card.appendChild(createEl("p", `Delivered At: ${pickup.deliveredAt}`));
+
+                card.appendChild(statusBadge(pickup.status));
+
+                const actions = createEl("div", null, "action-buttons");
+                if (pickup.status === "claimed") {
+                    const startBtn = createEl("button", "Start Delivery →", "approve-button");
+                    startBtn.type = "button";
+                    startBtn.addEventListener("click", () => startDelivery(pickup.pickupId, startBtn));
+                    actions.appendChild(startBtn);
+                } else if (pickup.status === "in_transit") {
+                    const completeBtn = createEl("button", "Confirm Delivery →", "accept-button");
+                    completeBtn.type = "button";
+                    completeBtn.addEventListener("click", () => completeDelivery(pickup.pickupId, completeBtn));
+                    actions.appendChild(completeBtn);
+                }
+                if (actions.children.length > 0) card.appendChild(actions);
+
+                if (Array.isArray(pickup.changeHistory) && pickup.changeHistory.length > 0) {
+                    const details = document.createElement("details");
+                    details.className = "history-details";
+                    details.appendChild(createEl("summary", `Change History (${pickup.changeHistory.length})`));
+                    pickup.changeHistory.forEach(entry => {
+                        const row = createEl("div", null, "history-entry");
+                        row.appendChild(createEl("strong", entry.summary));
+                        row.appendChild(createEl("small", `${entry.changedAt} · ${entry.reason || ""}`));
+                        details.appendChild(row);
+                    });
+                    card.appendChild(details);
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        async function startDelivery(pickupId, btn) {
+            if (!confirm("Ready to start delivering these supplies?")) return;
+            btn.disabled = true;
+            btn.textContent = "Starting...";
+            setMsg("myPickupActionStatus", "", "");
+            try {
+                await apiRequest("/volunteer/start-delivery", {
+                    method: "POST",
+                    body: JSON.stringify({ pickupId })
+                });
+                setMsg("myPickupActionStatus", "Delivery started! Confirm once supplies reach the shelter.", "success");
+                await loadVolunteerPortal();
+            } catch (err) {
+                setMsg("myPickupActionStatus", err.message, "error");
+                btn.disabled = false;
+                btn.textContent = "Start Delivery →";
+            }
+        }
+
+        async function completeDelivery(pickupId, btn) {
+            if (!confirm("Confirm that all required supplies have been delivered?")) return;
+            btn.disabled = true;
+            btn.textContent = "Confirming...";
+            setMsg("myPickupActionStatus", "", "");
+            try {
+                await apiRequest("/volunteer/complete-delivery", {
+                    method: "POST",
+                    body: JSON.stringify({ pickupId })
+                });
+                setMsg("myPickupActionStatus", "Delivery completed and inventory updated!", "success");
+                await loadVolunteerPortal();
+            } catch (err) {
+                setMsg("myPickupActionStatus", err.message, "error");
+                btn.disabled = false;
+                btn.textContent = "Confirm Delivery →";
+            }
+        }
+
+        async function acknowledgeChange(pickupId, btn) {
+            btn.disabled = true;
+            try {
+                await apiRequest("/volunteer/acknowledge-change", {
+                    method: "POST",
+                    body: JSON.stringify({ pickupId })
+                });
+                await loadVolunteerPortal();
+            } catch (err) {
+                setMsg("myPickupActionStatus", err.message, "error");
+                btn.disabled = false;
+            }
+        }
+
+        async function loadVolunteerPortal() {
+            const notice = document.getElementById("volDataNotice");
+            try {
+                const [approved, myData] = await Promise.all([
+                    apiRequest("/volunteer/approved-requests"),
+                    apiRequest("/volunteer/my-pickups")
+                ]);
+
+                const vol = myData.volunteer || {};
+                document.getElementById("volProfileName").textContent = vol.volunteerName || "Verified Volunteer";
+                document.getElementById("volProfileEmail").textContent = `${vol.email || ""} · Verified`;
+                document.getElementById("volAvatar").textContent = (vol.volunteerName || "V").charAt(0).toUpperCase();
+                document.getElementById("sidebarVolunteerInfo").textContent = `${vol.volunteerName || "Volunteer"} (${vol.location || ""})`;
+
+                renderAlerts(myData.notifications || []);
+                renderAvailableRequests(approved || []);
+                renderMyPickups(myData.pickups || []);
+
+                notice.textContent = `Signed in as verified volunteer ${vol.volunteerName || ""}. All pickup claims reserve collection point stock atomically.`;
+            } catch (err) {
+                notice.textContent = err.message || "Unable to load volunteer dashboard.";
+            }
+        }
+
+        document.getElementById("refreshVolunteerData").addEventListener("click", loadVolunteerPortal);
+        if (volSession.valid) {
+            loadVolunteerPortal();
+        }
+    </script>
+</body>
+</html>

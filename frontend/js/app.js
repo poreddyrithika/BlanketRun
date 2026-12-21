@@ -36,6 +36,7 @@ if (menuToggle && navLinks) {
 // =========================================
 
 const API_URL =
+    (window.BLANKET_RUN_CONFIG && window.BLANKET_RUN_CONFIG.publicApiUrl) ||
     "https://zfio207ll7.execute-api.eu-north-1.amazonaws.com/prod/blanket-run-api";
 
 
@@ -366,9 +367,45 @@ if (volunteerForm) {
             volunteerForm.reset();
 
             status.className = "form-message success";
+            status.replaceChildren();
 
-            status.textContent =
-                "Thank you for volunteering! Your registration has been received. Our organization will contact you after reviewing it.";
+            const heading = document.createElement("strong");
+            heading.textContent = "Thank you for registering as a volunteer!";
+            status.appendChild(heading);
+
+            const body = document.createElement("p");
+            body.style.marginTop = "8px";
+            body.textContent =
+                "Please kindly check your mail to check the status of your volunteering role. Please wait for 2–3 working days. If you haven't received an update yet, contact us at:";
+            status.appendChild(body);
+
+            const contactList = document.createElement("div");
+            contactList.style.marginTop = "10px";
+            contactList.style.lineHeight = "1.8";
+
+            const phoneLine = document.createElement("div");
+            phoneLine.appendChild(document.createTextNode("Call us: "));
+            const phoneLink = document.createElement("a");
+            phoneLink.href = "tel:+91XXXXXXXXXX";
+            phoneLink.textContent = "+91 XXXXX XXXXX";
+            phoneLink.style.fontWeight = "700";
+            phoneLink.style.textDecoration = "underline";
+            phoneLine.appendChild(phoneLink);
+
+            const emailLine = document.createElement("div");
+            emailLine.appendChild(document.createTextNode("Email: "));
+            const emailLink = document.createElement("a");
+            emailLink.href = "mailto:blanketrun@gmail.com";
+            emailLink.textContent = "blanketrun@gmail.com";
+            emailLink.style.fontWeight = "700";
+            emailLink.style.textDecoration = "underline";
+            emailLine.appendChild(emailLink);
+
+            const locationLine = document.createElement("div");
+            locationLine.textContent = "Location: Organization location, City, State";
+
+            contactList.append(phoneLine, emailLine, locationLine);
+            status.appendChild(contactList);
 
             console.log("Volunteer registration saved:", result.data);
 

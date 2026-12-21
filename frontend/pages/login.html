@@ -75,13 +75,45 @@
                 </div>
 
 
-                <button
-                    type="button"
-                    class="login-submit"
-                    id="organizationLoginButton"
-                >
-                    Sign In →
-                </button>
+                <!-- LOCAL DEVELOPMENT SIGN IN (shown in local mode) -->
+                <div id="localOrgLoginBox" hidden>
+                    <p class="eyebrow" style="margin-bottom: 10px;">LOCAL DEVELOPMENT SIGN IN</p>
+                    <p style="font-size: 12px; color: var(--muted); margin-bottom: 14px;">
+                        Demo admin: <code>admin@blanketrun.local</code> / <code>OrgAdmin@2026</code>
+                    </p>
+                    <form id="localOrgLoginForm">
+                        <div class="form-group">
+                            <label for="orgEmail">Organization email *</label>
+                            <input type="email" id="orgEmail" placeholder="admin@blanketrun.local" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orgPassword">Password *</label>
+                            <input type="password" id="orgPassword" placeholder="Enter password" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="localOrgSubmit" style="width:100%; border:none; cursor:pointer;">
+                            Sign In Locally →
+                        </button>
+                    </form>
+                    <p id="liveServerHint" hidden style="margin-top: 12px; font-size: 12px; color: var(--muted); background: #EAF2F7; padding: 10px 12px; border-radius: 8px; line-height: 1.5;">
+                        Running via Live Server (port 5500). Requests are routed to the local Flask backend at
+                        <code>http://127.0.0.1:5000</code>. Make sure Flask is running before signing in.
+                    </p>
+                </div>
+
+                <!-- AWS COGNITO SIGN IN (shown only in AWS mode to prevent mixing Cognito RS256 tokens with local Flask) -->
+                <div id="awsOrgLoginBox" hidden>
+                    <button
+                        type="button"
+                        class="login-submit"
+                        id="organizationLoginButton"
+                    >
+                        Sign In with AWS Cognito →
+                    </button>
+                </div>
+
+                <p style="text-align:center; margin-top: 14px; font-size: 12px; color: var(--muted);">
+                    <a href="#" id="modeSwitchLink" class="inline-accent-link"></a>
+                </p>
 
                 <p
                     id="loginStatus"
@@ -92,8 +124,13 @@
 
                 <div class="login-security-note">
                     <span>🔒</span>
-                    Authorized organization personnel only.
+                    Authorized organization personnel only · No public self-registration.
                 </div>
+
+                <p style="text-align:center; margin-top: 16px; font-size: 13px; color: var(--muted);">
+                    Are you a verified volunteer?
+                    <a href="volunteer-login.html" class="inline-accent-link">Volunteer Login →</a>
+                </p>
 
             </section>
 
@@ -125,23 +162,78 @@
 
     </footer>
 
-    <!-- COGNITO AUTHENTICATION -->
+    <!-- COGNITO + LOCAL AUTHENTICATION -->
+    <script src="../js/config.js"></script>
     <script>
 
-        const COGNITO_DOMAIN =
-            "https://eu-north-1qitd9o8ko.auth.eu-north-1.amazoncognito.com";
+        const cfg = window.BLANKET_RUN_CONFIG;
 
-        const CLIENT_ID =
-            "1ni8g4loo1808m34hgiv736ld";
+        const COGNITO_DOMAIN = cfg.cognitoDomain;
 
-        const REDIRECT_URI =
-            "http://127.0.0.1:5500/frontend/pages/login.html";
+        const CLIENT_ID = cfg.cognitoClientId;
+
+        const REDIRECT_URI = cfg.getDefaultRedirectUri();
 
         const loginButton =
             document.getElementById("organizationLoginButton");
 
         const loginStatus =
             document.getElementById("loginStatus");
+
+        const localBox = document.getElementById("localOrgLoginBox");
+        const awsBox = document.getElementById("awsOrgLoginBox");
+        const modeSwitchLink = document.getElementById("modeSwitchLink");
+
+        function setLoginMessage(message, kind = "error") {
+            loginStatus.textContent = message || "";
+            loginStatus.className = message ? `form-message ${kind}` : "form-message";
+        }
+
+        // Show only the auth flow matching the active environment mode so Cognito RS256
+        // tokens can never accidentally be sent to the local Flask server (and vice versa).
+        if (cfg.mode === "local") {
+            localBox.hidden = false;
+            awsBox.hidden = true;
+            if (cfg.isLiveServer) {
+                document.getElementById("liveServerHint").hidden = false;
+            }
+            modeSwitchLink.textContent = "Using live AWS Cognito? Switch to AWS mode →";
+            modeSwitchLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                cfg.setMode("aws");
+            });
+        } else {
+            localBox.hidden = true;
+            awsBox.hidden = false;
+            modeSwitchLink.textContent = "Developing locally? Switch to local Flask mode →";
+            modeSwitchLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                cfg.setMode("local");
+            });
+        }
+
+        // Explain redirect reason if redirected from dashboard
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirectReason = urlParams.get("reason");
+        if (!urlParams.get("code")) {
+            if (redirectReason === "expired") {
+                setLoginMessage("Your organization session expired. Please sign in again.", "error");
+            } else if (redirectReason === "mode_mismatch") {
+                setLoginMessage(
+                    `Your previous session was created for a different backend mode. Please sign in for ${cfg.mode === "local" ? "local Flask" : "AWS"} mode.`,
+                    "error"
+                );
+            } else if (redirectReason === "wrong_role") {
+                setLoginMessage("Organization authorization is required. Volunteer accounts cannot access the organization dashboard.", "error");
+            } else if (redirectReason === "unauthorized") {
+                setLoginMessage("Your session could not be authorized by the server. Please sign in again.", "error");
+            } else {
+                const existing = cfg.getOrgSession();
+                if (existing.valid) {
+                    window.location.replace("dashboard.html");
+                }
+            }
+        }
 
 
         // Generate a random string
@@ -311,28 +403,21 @@
                     throw new Error("Cognito did not return the expected tokens.");
                 }
 
-                sessionStorage.setItem(
-                    "cognito_id_token",
-                    tokens.id_token
-                );
-
-                sessionStorage.setItem(
-                    "cognito_access_token",
-                    tokens.access_token
-                );
-
-                window.location.replace(
-    "http://127.0.0.1:5500/frontend/pages/dashboard.html"
-);
-
                 sessionStorage.removeItem("pkce_verifier");
                 sessionStorage.removeItem("oauth_state");
+
+                // Ensure AWS mode is active for Cognito RS256 tokens so the dashboard
+                // sends them to API Gateway instead of the local Flask HS256 verifier.
+                localStorage.setItem(cfg.storageKeys.mode, "aws");
+                cfg.saveOrgSession(tokens.access_token, tokens.id_token, "aws");
 
                 history.replaceState(
                     {},
                     document.title,
                     REDIRECT_URI
                 );
+
+                window.location.replace("dashboard.html?mode=aws");
 
                 loginStatus.textContent =
                     "Login successful! Dashboard connection is next.";
@@ -354,6 +439,53 @@
         }
 
         handleCallback();
+
+        // Local development organization login (no self-registration allowed)
+        if (cfg.mode === "local") {
+            const localForm = document.getElementById("localOrgLoginForm");
+            localForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                const btn = document.getElementById("localOrgSubmit");
+                btn.disabled = true;
+                btn.textContent = "Signing in...";
+                setLoginMessage("", "");
+
+                try {
+                    const response = await fetch(`${cfg.apiBaseUrl}/auth/organization/login`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            email: document.getElementById("orgEmail").value.trim(),
+                            password: document.getElementById("orgPassword").value
+                        })
+                    });
+                    const result = await response.json().catch(() => ({}));
+                    if (!response.ok || result.status !== "success") {
+                        throw new Error(result.message || `Sign in failed (${response.status}).`);
+                    }
+                    const token = result.data && result.data.accessToken;
+                    if (!token || cfg.resolveTokenRole(token) !== "organization") {
+                        throw new Error("Server did not return a valid organization token.");
+                    }
+                    sessionStorage.removeItem("pkce_verifier");
+                    sessionStorage.removeItem("oauth_state");
+                    cfg.saveOrgSession(token, token, "local");
+                    window.location.replace("dashboard.html");
+                } catch (err) {
+                    if (cfg.isConnectionError(err)) {
+                        setLoginMessage(
+                            `Unable to reach the local Flask API at ${cfg.apiBaseUrl}. Please start Flask (backend\\venv\\Scripts\\python.exe backend\\src\\app.py) and try again.`,
+                            "error"
+                        );
+                    } else {
+                        setLoginMessage(err.message || "Login failed.", "error");
+                    }
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "Sign In Locally →";
+                }
+            });
+        }
 
     </script>
 
