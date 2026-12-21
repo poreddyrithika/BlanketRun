@@ -185,15 +185,23 @@ The frontend is configured to communicate with the deployed AWS API Gateway endp
 
 ## 📌 Project Status
 
-Implemented workflows:
-- Donation submission.
-- Volunteer registration.
-- Help request submission.
-- Organization staff login.
-- Donation verification and inventory updates.
-- Shelter request approval.
+### Implemented Workflows
 
-Volunteer pickup claiming and end-to-end delivery tracking are not yet implemented in the current frontend.
+- Donation submission and organization verification.
+- Volunteer registration and organization-led verification.
+- Help request submission and approval.
+- Organization staff authentication and dashboard.
+- Collection-point inventory management.
+- Volunteer pickup claiming with atomic reservation logic.
+- Pickup tracking and delivery status updates.
+- Shelter requirement updates and change tracking.
+- Role-based access control for organization staff and verified volunteers.
+
+### Development and Deployment Status
+
+The extended application has been implemented and locally tested, with 20 automated backend tests passing.
+
+The existing AWS deployment supports the earlier donation, inventory, shelter request, and volunteer API workflows. Deployment of the newly implemented authentication, inventory coordination, and extended delivery workflows to AWS remains pending.
 
 ---
 
